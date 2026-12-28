@@ -1,0 +1,143 @@
+@utility brand-gradient {
+  background-image: linear-gradient(90deg, var(--gradient-from), var(--gradient-to));
+}
+
+@utility brand-gradient-diagonal {
+  background-image: var(--bullet-gradient-brand);
+}
+
+@utility teal-gradient {
+  background-image: linear-gradient(90deg, var(--gradient-teal-from), var(--gradient-teal-to));
+}
+
+@utility teal-gradient-diagonal {
+  background-image: var(--bullet-gradient-teal);
+}
+
+@utility warning-gradient-diagonal {
+  background-image: linear-gradient(
+    135deg,
+    var(--gradient-warning-from),
+    var(--gradient-warning-to)
+  );
+}
+
+@utility button-volume {
+  background-image: var(--button-volume-overlay), var(--button-tone);
+  box-shadow: var(--button-volume-shadow);
+  color: var(--button-tone-text);
+}
+
+@utility button-tone-brand {
+  --button-tone: var(--button-tone-brand);
+  --button-tone-text: var(--button-tone-brand-text);
+}
+
+@utility button-tone-electric {
+  --button-tone: var(--button-tone-electric);
+  --button-tone-text: var(--button-tone-electric-text);
+}
+
+@utility button-tone-amber {
+  --button-tone: var(--button-tone-amber);
+  --button-tone-text: var(--button-tone-amber-text);
+}
+
+@utility button-tone-aurora {
+  --button-tone: var(--button-tone-aurora);
+  --button-tone-text: var(--button-tone-aurora-text);
+}
+
+@utility button-tone-sapphire {
+  --button-tone: var(--button-tone-sapphire);
+  --button-tone-text: var(--button-tone-sapphire-text);
+}
+
+@utility gradient-border {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--card-background-solid), var(--card-background-solid)) padding-box,
+    linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--gradient-from) 45%, transparent),
+        color-mix(in srgb, var(--gradient-to) 45%, transparent)
+      )
+      border-box;
+  box-shadow:
+    var(--card-shadow),
+    0 0 28px -6px color-mix(in srgb, var(--gradient-from) 30%, transparent);
+}
+
+@utility continue-card {
+  border: 1px solid transparent;
+  background: var(--continue-card-background);
+  box-shadow: var(--continue-card-highlight);
+  backdrop-filter: blur(10px);
+}
+
+@utility glass-card {
+  background-image: var(--card-surface-gradient);
+  box-shadow: var(--card-shadow);
+}
+
+@utility page-glow {
+  background-image: var(--page-glow);
+}
+
+@utility archive-gradient {
+  background-image: var(--archive-gradient);
+  color: var(--archive-text);
+  box-shadow: var(--archive-highlight);
+}
+
+@utility glass-edge {
+  border-color: var(--glass-edge-border);
+  box-shadow: var(--glass-edge-shadow);
+}
+
+@utility glass-edge-soft {
+  border-color: var(--card-border);
+  box-shadow: var(--glass-edge-soft-shadow);
+}
+
+@utility glass-volume {
+  background-image: var(--glass-volume-gradient);
+  backdrop-filter: blur(10px);
+}
+
+@utility glass-volume-dawn {
+  background-image: var(--glass-dawn-gradient), var(--glass-volume-gradient);
+  backdrop-filter: blur(10px);
+}
+
+@utility status-chip-success {
+  border: 1px solid var(--status-chip-success-border);
+  background-color: var(--status-chip-success-surface);
+  background-image: var(--glass-volume-gradient);
+  box-shadow: var(--status-chip-highlight);
+  backdrop-filter: blur(8px);
+}
+
+@utility status-chip-warning {
+  border: 1px solid var(--status-chip-warning-border);
+  background-color: var(--status-chip-warning-surface);
+  background-image: var(--glass-volume-gradient);
+  box-shadow: var(--status-chip-highlight);
+  backdrop-filter: blur(8px);
+}
+
+@utility popover-glass {
+  border-color: var(--glass-edge-border);
+  background-color: var(--popover-background);
+  background-image: var(--glass-dawn-gradient), var(--popover-surface);
+  box-shadow: var(--popover-highlight);
+  backdrop-filter: blur(14px);
+}
+
+@utility sidebar-active-rim {
+  border: 1px solid transparent;
+  background:
+    var(--sidebar-active-surface) padding-box,
+    var(--sidebar-active-rim) border-box;
+  box-shadow: var(--sidebar-active-shadow);
+}

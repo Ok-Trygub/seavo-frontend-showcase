@@ -1,0 +1,54 @@
+{
+  "name": "seavo-frontend-showcase",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "eslint --max-warnings=0 && oxlint --no-ignore=vcs src",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "architecture": "depcruise src --config .dependency-cruiser.cjs --output-type err",
+    "quality:fast": "npm run lint && npm run typecheck && npm run format:check && npm run architecture",
+    "quality": "npm run quality:fast && npm run build",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "react-hook-form": "7.82.0",
+    "react-icons": "5.7.0"
+  },
+  "devDependencies": {
+    "eslint": "10.17.0",
+    "@next/eslint-plugin-next": "16.5.3",
+    "typescript-eslint": "8.77.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "oxlint": "1.100.0",
+    "eslint-config-prettier": "10.2.0",
+    "prettier": "3.10.3",
+    "dependency-cruiser": "18.9.1",
+    "husky": "9.1.7",
+    "lint-staged": "17.7.1",
+    "typescript": "5.9.3",
+    "@types/node": "24.19.5",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "@tailwindcss/turbopack": "4.3.3",
+    "tailwindcss": "4.3.3"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,mts,mjs,cjs}": [
+      "eslint --fix",
+      "prettier --write",
+      "oxlint --no-ignore=vcs"
+    ],
+    "*.{css,json,yml,yaml}": "prettier --write"
+  }
+}

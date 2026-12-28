@@ -1,0 +1,101 @@
+@import 'tailwindcss';
+@import './dark.css';
+@import './light.css';
+@import './variables.css';
+@import './utilities.css';
+
+@theme inline {
+  --color-background: var(--background);
+  --color-sidebar: var(--sidebar-background);
+  --color-header: var(--header-background);
+  --color-card: var(--card-background);
+  --color-card-solid: var(--card-background-solid);
+  --color-card-border: var(--card-border);
+  --color-hover: var(--hover-background);
+  --color-progress-track: var(--progress-track);
+  --color-border: var(--border-default);
+  --color-border-strong: var(--border-strong);
+  --color-foreground: var(--text-primary);
+  --color-muted-foreground: var(--text-muted);
+  --color-accent: var(--accent-text);
+  --color-accent-soft: var(--accent-background-soft);
+  --color-accent-subtle: var(--accent-background-subtle);
+  --color-accent-border: var(--accent-border);
+  --color-input-focus-border: var(--input-focus-border);
+  --color-input-focus-background: var(--input-focus-background);
+  --color-success: var(--success-text);
+  --color-success-soft: var(--success-soft);
+  --color-success-border: var(--success-border);
+  --color-warning: var(--warning-text);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-border: var(--warning-border);
+  --color-error: var(--error-text);
+  --color-sidebar-line: var(--sidebar-line);
+  --color-on-gradient: var(--text-on-gradient);
+  --font-heading: var(--font-wix-madefor);
+  --font-body: var(--font-inter);
+}
+
+@layer base {
+  body {
+    cursor: default;
+    background-color: var(--background);
+    color: var(--text-primary);
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    -webkit-text-fill-color: var(--text-primary) !important;
+    -webkit-box-shadow: inset 0 0 0 1000px var(--card-background-solid) !important;
+    caret-color: var(--text-primary);
+    transition: background-color 9999s ease-in-out 0s;
+  }
+}
+
+:root {
+  --font-inter: system-ui, sans-serif;
+  --font-wix-madefor: system-ui, sans-serif;
+}
+
+#loadG:hover:not(:has(.opt:hover)) .opt:last-of-type,
+#tonnageMap:hover:not(:has(.term:hover)) .term:nth-child(1 of .term) {
+  & > :is(.fx, .hl, .desc) {
+    opacity: 1;
+  }
+  & > .chip {
+    stroke: #16283d;
+    stroke-width: 1.5;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #loadG .opt:hover .fx,
+  #loadG:hover:not(:has(.opt:hover)) .opt:last-of-type .fx {
+    transform-origin: 240px 168px;
+    animation: show-gravity-shift 780ms ease-out both;
+  }
+  #tonnageMap .term:hover .hl,
+  #tonnageMap:hover:not(:has(.term:hover)) .term:nth-child(1 of .term) .hl {
+    animation: reveal-measurement 780ms ease-out both;
+  }
+}
+
+@keyframes show-gravity-shift {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes reveal-measurement {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
