@@ -91,4 +91,4 @@ npm run dev
 
 **Oksana Trygub** · Fullstack Engineer
 
-<p><a href="https://engineer-portfolio-eosin.vercel.app/"><img src="docs/assets/icons/portfolio.svg" width="16" height="16" alt="" align="middle">&nbsp;Portfolio</a>&emsp;&emsp;<a href="https://www.linkedin.com/in/oksana-trygub"><img src="docs/assets/icons/linkedin.svg" width="16" height="16" alt="" align="middle">&nbsp;LinkedIn</a>&emsp;&emsp;<a href="https://github.com/Ok-Trygub"><img src="docs/assets/icons/github.svg" width="16" height="16" alt="" align="middle">&nbsp;GitHub</a></p>
+<p><a href="https://engineer-portfolio-eosin.vercel.app/"><img src="docs/assets/icons/portfolio.svg" width="16" height="16" alt="">&nbsp;Portfolio</a>&emsp;&emsp;<a href="https://www.linkedin.com/in/oksana-trygub"><img src="docs/assets/icons/linkedin.svg" width="16" height="16" alt="">&nbsp;LinkedIn</a>&emsp;&emsp;<a href="https://github.com/Ok-Trygub"><img src="docs/assets/icons/github.svg" width="16" height="16" alt="">&nbsp;GitHub</a></p>
