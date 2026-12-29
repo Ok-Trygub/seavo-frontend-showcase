@@ -10,7 +10,7 @@ SEAVO helps seafarers learn how ships work, test their knowledge and track their
 
 ### Explore the demo
 
-[**Platform demo**](https://seavo-frontend-showcase.vercel.app/en/main) · [Tech Stack](#tech-stack) · [Run locally](#run-locally)
+[**Platform demo**](https://seavo-frontend-showcase.vercel.app/en/main) · [**Tech Stack**](#tech-stack) · [**Run locally**](#run-locally)
 
 <details>
 <summary>📷 <strong>More screenshots · light theme, course, assessments and mobile</strong></summary>
@@ -91,4 +91,4 @@ npm run dev
 
 **Oksana Trygub** · Fullstack Engineer
 
-<p><a href="https://engineer-portfolio-eosin.vercel.app/"><img src="docs/assets/icons/portfolio.svg" width="20" height="20" alt="" align="absmiddle">&nbsp;Portfolio</a>&emsp;&emsp;<a href="https://www.linkedin.com/in/oksana-trygub"><img src="docs/assets/icons/linkedin.svg" width="20" height="20" alt="" align="absmiddle">&nbsp;LinkedIn</a>&emsp;&emsp;<a href="https://github.com/Ok-Trygub"><img src="docs/assets/icons/github.svg" width="20" height="20" alt="" align="absmiddle">&nbsp;GitHub</a></p>
+<p><a href="https://engineer-portfolio-eosin.vercel.app/"><img src="docs/assets/icons/portfolio.svg" width="16" height="16" alt="" align="middle">&nbsp;Portfolio</a>&emsp;&emsp;<a href="https://www.linkedin.com/in/oksana-trygub"><img src="docs/assets/icons/linkedin.svg" width="16" height="16" alt="" align="middle">&nbsp;LinkedIn</a>&emsp;&emsp;<a href="https://github.com/Ok-Trygub"><img src="docs/assets/icons/github.svg" width="16" height="16" alt="" align="middle">&nbsp;GitHub</a></p>
