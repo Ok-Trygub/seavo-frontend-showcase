@@ -1,5 +1,5 @@
 'use client';
-import { InputHTMLAttributes, useState } from 'react';
+import { InputHTMLAttributes, useId, useState } from 'react';
 import {
   Controller,
   type Control,
@@ -22,8 +22,10 @@ const PasswordInputField = <T extends FieldValues>({
   name,
   rules,
   label,
+  'aria-describedby': descriptionIds,
   ...inputProps
 }: PasswordInputFieldProps<T>) => {
+  const errorMessageId = useId();
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   return (
     <Controller
@@ -42,6 +44,11 @@ const PasswordInputField = <T extends FieldValues>({
               value={field.value}
               onChange={field.onChange}
               error={!!fieldState.error}
+              aria-describedby={
+                fieldState.error?.message
+                  ? [descriptionIds, errorMessageId].filter(Boolean).join(' ')
+                  : descriptionIds
+              }
               className="pr-10"
             />
             <button
@@ -57,7 +64,11 @@ const PasswordInputField = <T extends FieldValues>({
               )}
             </button>
           </div>
-          <p className="mt-0.5 min-h-4 text-[10px] leading-4 font-bold text-error">
+          <p
+            id={errorMessageId}
+            aria-live="polite"
+            className="mt-0.5 min-h-4 text-[10px] leading-4 font-bold text-error"
+          >
             {fieldState.error?.message}
           </p>
         </div>
