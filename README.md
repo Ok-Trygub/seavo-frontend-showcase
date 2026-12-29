@@ -27,14 +27,6 @@ SEAVO helps seafarers learn how ships work, test their knowledge and track their
 
 ---
 
-### Project scope
-
-I built SEAVO as an independent maritime education platform. This showcase uses the same UI components with a separate sample course. The [guest sign-in form](https://seavo-frontend-showcase.vercel.app/) is prefilled.
-
-Authentication, assessment results and progress are simulated. The video library shows the interface without course videos.
-
----
-
 ### Tech Stack
 
 | **Area**                           | **Choice**                                |
