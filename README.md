@@ -6,6 +6,8 @@ SEAVO helps seafarers learn how ships work, test their knowledge and track their
 
 [![SEAVO dashboard showing course progress, exam eligibility and lessons to review](docs/assets/dashboard.png)](https://seavo-frontend-showcase.vercel.app/en/main)
 
+---
+
 <br>
 
 ### Explore the demo
@@ -25,6 +27,8 @@ SEAVO helps seafarers learn how ships work, test their knowledge and track their
 
 </details>
 
+---
+
 <br>
 
 ### Project scope
@@ -32,6 +36,8 @@ SEAVO helps seafarers learn how ships work, test their knowledge and track their
 I built SEAVO as an independent maritime education platform. This showcase uses the same UI components with a separate sample course. The [guest sign-in form](https://seavo-frontend-showcase.vercel.app/) is prefilled.
 
 Authentication, assessment results and progress are simulated. The video library shows the interface without course videos.
+
+---
 
 <br>
 
@@ -49,6 +55,8 @@ Authentication, assessment results and progress are simulated. The video library
 
 **In the source LMS** · React Compiler is enabled, Redux Toolkit provides the store setup, Vitest checks course data and Playwright covers dashboard flows. The showcase export also goes through browser checks before publication.
 
+---
+
 <br>
 
 ### How updates reach this repository
@@ -56,6 +64,8 @@ Authentication, assessment results and progress are simulated. The video library
 GitHub Actions builds and checks the demo with sample data. A GitHub App publishes only changed files, preserving this repository’s documentation and history.
 
 The [public workflow](.github/workflows/quality.yml) audits dependencies and runs the quality checks below. Vercel deploys the showcase from `main`.
+
+---
 
 <br>
 
@@ -79,6 +89,8 @@ Open the [local dashboard](http://localhost:3000/en/main).
 | `npm run format:check` | Prettier formatting                                       |
 | `npm run architecture` | Dependency Cruiser rules for cycles and import boundaries |
 | `npm run quality`      | All checks above and a production build                   |
+
+---
 
 <br>
 
