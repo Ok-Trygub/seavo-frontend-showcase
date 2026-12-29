@@ -8,8 +8,6 @@ SEAVO helps seafarers learn how ships work, test their knowledge and track their
 
 ---
 
-<br>
-
 ### Explore the demo
 
 [**Platform demo**](https://seavo-frontend-showcase.vercel.app/en/main) · [Tech Stack](#tech-stack) · [Run locally](#run-locally)
@@ -29,8 +27,6 @@ SEAVO helps seafarers learn how ships work, test their knowledge and track their
 
 ---
 
-<br>
-
 ### Project scope
 
 I built SEAVO as an independent maritime education platform. This showcase uses the same UI components with a separate sample course. The [guest sign-in form](https://seavo-frontend-showcase.vercel.app/) is prefilled.
@@ -39,25 +35,24 @@ Authentication, assessment results and progress are simulated. The video library
 
 ---
 
-<br>
-
 ### Tech Stack
 
-| Area                    | Technologies and implementation                                                                                          |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Application             | Next.js 16 App Router, React 19, TypeScript, Turbopack                                                                   |
-| Architecture            | [Feature modules](src/features), [shared components](src/components), React Context and custom hooks                     |
-| Design system           | Tailwind CSS 4, CSS custom properties, React Icons and separate [light and dark themes](src/app/styles)                  |
-| Forms and accessibility | React Hook Form, field validation and [screen reader feedback](src/components/PasswordInputField/PasswordInputField.tsx) |
-| Localization            | Locale-based routing and typed [translation dictionaries](src/locales)                                                   |
-| Code quality            | ESLint, Oxlint, Prettier, Dependency Cruiser, Husky and lint-staged                                                      |
-| CI/CD                   | GitHub Actions, GitHub App and Vercel                                                                                    |
+| **Area**     | **Choice**                                |
+| ------------ | ----------------------------------------- |
+| Framework    | Next.js 16 (App Router)                   |
+| UI           | React 19, TypeScript                      |
+| Styling      | Tailwind CSS 4, CSS custom properties     |
+| Forms        | React Hook Form                           |
+| Icons        | react-icons                               |
+| Architecture | Feature-based modules, dependency-cruiser |
+| Build        | Turbopack                                 |
+| Quality      | ESLint, Oxlint, Prettier, TypeScript      |
+| Git hooks    | Husky, lint-staged                        |
+| CI/CD        | GitHub Actions, GitHub App, Vercel        |
 
 **In the source LMS** · React Compiler is enabled, Redux Toolkit provides the store setup, Vitest checks course data and Playwright covers dashboard flows. The showcase export also goes through browser checks before publication.
 
 ---
-
-<br>
 
 ### How updates reach this repository
 
@@ -66,8 +61,6 @@ GitHub Actions builds and checks the demo with sample data. A GitHub App publish
 The [public workflow](.github/workflows/quality.yml) audits dependencies and runs the quality checks below. Vercel deploys the showcase from `main`.
 
 ---
-
-<br>
 
 ### Run locally
 
@@ -80,7 +73,7 @@ npm ci
 npm run dev
 ```
 
-Open the [local dashboard](http://localhost:3000/en/main).
+#### Quality checks
 
 | Command                | Checks                                                    |
 | ---------------------- | --------------------------------------------------------- |
@@ -92,10 +85,8 @@ Open the [local dashboard](http://localhost:3000/en/main).
 
 ---
 
-<br>
-
 ### Author
 
 **Oksana Trygub** · Fullstack Engineer
 
-[Portfolio](https://engineer-portfolio-eosin.vercel.app) · [LinkedIn](https://www.linkedin.com/in/oksana-trygub) · [GitHub](https://github.com/Ok-Trygub)
+[🌐 Portfolio](https://engineer-portfolio-eosin.vercel.app) · [💼 LinkedIn](https://www.linkedin.com/in/oksana-trygub) · [:octocat: GitHub](https://github.com/Ok-Trygub)
