@@ -37,20 +37,22 @@ Authentication, assessment results and progress are simulated. The video library
 
 ### Tech Stack
 
-| **Area**     | **Choice**                                |
-| ------------ | ----------------------------------------- |
-| Framework    | Next.js 16 (App Router)                   |
-| UI           | React 19, TypeScript                      |
-| Styling      | Tailwind CSS 4, CSS custom properties     |
-| Forms        | React Hook Form                           |
-| Icons        | react-icons                               |
-| Architecture | Feature-based modules, dependency-cruiser |
-| Build        | Turbopack                                 |
-| Quality      | ESLint, Oxlint, Prettier, TypeScript      |
-| Git hooks    | Husky, lint-staged                        |
-| CI/CD        | GitHub Actions, GitHub App, Vercel        |
-
-**In the source LMS** · React Compiler is enabled, Redux Toolkit provides the store setup, Vitest checks course data and Playwright covers dashboard flows. The showcase export also goes through browser checks before publication.
+| **Area**                           | **Choice**                                |
+| ---------------------------------- | ----------------------------------------- |
+| Framework                          | Next.js 16 (App Router)                   |
+| UI                                 | React 19, TypeScript                      |
+| Styling                            | Tailwind CSS 4, CSS custom properties     |
+| Forms                              | React Hook Form                           |
+| Icons                              | react-icons                               |
+| Architecture                       | Feature-based modules, dependency-cruiser |
+| Build                              | Turbopack                                 |
+| Quality                            | ESLint, Oxlint, Prettier, TypeScript      |
+| Git hooks                          | Husky, lint-staged                        |
+| CI/CD                              | GitHub Actions, GitHub App, Vercel        |
+| Compiler (LMS)                     | React Compiler                            |
+| State management (LMS)             | Redux Toolkit                             |
+| Unit testing (LMS)                 | Vitest                                    |
+| Browser testing (LMS and Showcase) | Playwright                                |
 
 ---
 
@@ -89,4 +91,4 @@ npm run dev
 
 **Oksana Trygub** · Fullstack Engineer
 
-[🌐 Portfolio](https://engineer-portfolio-eosin.vercel.app) · [💼 LinkedIn](https://www.linkedin.com/in/oksana-trygub) · [:octocat: GitHub](https://github.com/Ok-Trygub)
+<p><a href="https://engineer-portfolio-eosin.vercel.app/"><img src="docs/assets/icons/portfolio.svg" width="20" height="20" alt="" align="absmiddle">&nbsp;Portfolio</a>&emsp;&emsp;<a href="https://www.linkedin.com/in/oksana-trygub"><img src="docs/assets/icons/linkedin.svg" width="20" height="20" alt="" align="absmiddle">&nbsp;LinkedIn</a>&emsp;&emsp;<a href="https://github.com/Ok-Trygub"><img src="docs/assets/icons/github.svg" width="20" height="20" alt="" align="absmiddle">&nbsp;GitHub</a></p>
