@@ -2,19 +2,19 @@
 
 [![Showcase quality](https://github.com/Ok-Trygub/seavo-frontend-showcase/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/Ok-Trygub/seavo-frontend-showcase/actions/workflows/quality.yml)
 
-**[Run the demo](#run-locally)** · [Code tour](#code-tour)
+**[Open the English demo](https://seavo-frontend-showcase.vercel.app/en/main)** · [Ukrainian demo](https://seavo-frontend-showcase.vercel.app/uk/main) · [Code tour](#code-tour) · [Run locally](#run-locally)
 
 SEAVO helps seafarers study between voyages. The dashboard answers three questions at a glance. Where did I stop? What should I review? How close am I to the final exam?
 
-![SEAVO dashboard showing course progress, exam eligibility and lessons to review](docs/assets/dashboard.png)
+[![SEAVO dashboard showing course progress, exam eligibility and lessons to review](docs/assets/dashboard.png)](https://seavo-frontend-showcase.vercel.app/en/main)
 
 ## Explore the demo
 
-The links below use the [local development server](#run-locally). The sample learner has completed three of nine lessons in **Maritime Fundamentals**. Start with **Continue** on the dashboard or jump straight to a lesson.
+The sample learner has completed three of nine lessons in **Maritime Fundamentals**. Start with **Continue** on the dashboard or jump straight to a lesson.
 
-1. [Where is the balance point?](http://localhost:3000/en/courses/maritime-fundamentals/lessons/a-changing-balance) — Predict where the centre of gravity will move. Hover over **Shift weight to one side** and compare it with **Load high**.
-2. [How a wave bends the hull](http://localhost:3000/en/courses/maritime-fundamentals/lessons/a-hull-in-motion) — Watch the middle of the hull and compare it with the bow and stern as a wave passes.
-3. [Tests](http://localhost:3000/en/tests) — Compare completed assessments with the requirements for the final exam.
+1. [Where is the balance point?](https://seavo-frontend-showcase.vercel.app/en/courses/maritime-fundamentals/lessons/a-changing-balance) — Predict where the centre of gravity will move. Hover over **Shift weight to one side** and compare it with **Load high**.
+2. [How a wave bends the hull](https://seavo-frontend-showcase.vercel.app/en/courses/maritime-fundamentals/lessons/a-hull-in-motion) — Watch the middle of the hull and compare it with the bow and stern as a wave passes.
+3. [Tests](https://seavo-frontend-showcase.vercel.app/en/tests) — Compare completed assessments with the requirements for the final exam.
 
 ![An illustrated comparison of hogging and sagging from the hull lesson](docs/assets/wave.png)
 
@@ -35,7 +35,7 @@ The lessons use generated SVG illustrations and animations. My frontend work inc
 
 ## Project scope
 
-I built this frontend as part of an independent maritime education product. The public showcase shares UI components with the application and uses a separate demonstration course. The [sign-in screen](http://localhost:3000/) has prefilled guest fields. No registration or personal information is required.
+I built this frontend as part of an independent maritime education product. The public showcase shares UI components with the application and uses a separate demonstration course. The [sign-in screen](https://seavo-frontend-showcase.vercel.app/) has prefilled guest fields. No registration or personal information is required.
 
 Authentication, assessment results and progress are simulated. The video library demonstrates the interface without course videos. Backend integration and persistent learner records are planned.
 
