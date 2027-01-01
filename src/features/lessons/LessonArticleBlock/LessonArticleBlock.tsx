@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { type FC } from 'react';
 import type { LessonContentBlock } from '@/mockData/types/lessonContent';
 import LessonHighlight from '@/features/lessons/LessonHighlight/LessonHighlight';
 import LessonDiagram from '@/features/lessons/LessonDiagram/LessonDiagram';
@@ -14,7 +14,7 @@ const LessonArticleBlock: FC<LessonArticleBlockProps> = ({ block }) => {
   switch (block.type) {
     case 'heading':
       return (
-        <h2 className="mt-3 border-t pt-5 font-heading text-xl font-medium border-(--lesson-divider) text-(--lesson-heading)">
+        <h2 className="lesson-section-title font-heading text-[15px] leading-snug font-semibold text-(color:--course-block-title) uppercase sm:text-base">
           {block.text}
         </h2>
       );
@@ -30,7 +30,7 @@ const LessonArticleBlock: FC<LessonArticleBlockProps> = ({ block }) => {
       return (
         <LessonDiagram
           caption={<FormattedLessonText text={block.caption} />}
-          hoverAnimated={block.hoverAnimated}
+          animation={block.animation}
         >
           <div>{block.svg}</div>
         </LessonDiagram>
@@ -46,7 +46,7 @@ const LessonArticleBlock: FC<LessonArticleBlockProps> = ({ block }) => {
     case 'cards':
       return <LessonConceptCards conceptCards={block.items} />;
     case 'recap':
-      return <LessonRecap title={block.title} keyPoints={block.items} />;
+      return <LessonRecap title={block.title} questions={block.items} />;
   }
 };
 export default LessonArticleBlock;

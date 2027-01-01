@@ -1,6 +1,12 @@
+import { platformFeatures } from '@/mockData/platformFeatures';
 import { notFound } from 'next/navigation';
 import type { Locale } from '@/locales/config';
-import { courseDetail, findLessonWithBlock, isCourseAvailable } from '@/mockData/courseDetail';
+import {
+  courseDetail,
+  formatBlockTitleWithNumber,
+  findLessonWithBlock,
+  isCourseAvailable,
+} from '@/mockData/courseDetail';
 import { getLessonContent } from '@/mockData/lessons/index';
 import CabinetPageLayout from '@/features/cabinetNavigation/CabinetPageLayout/CabinetPageLayout';
 import LessonLayout from '@/features/lessons/LessonLayout/LessonLayout';
@@ -26,11 +32,14 @@ export default async function LessonPage({ params }: LessonPageProps) {
         {lessonContent ? (
           <LessonArticle
             lessonContent={lessonContent}
-            testHref={`/${locale}/tests?block=${lessonWithBlock.block.id}&lesson=${lessonWithBlock.lesson.id}#test-${lessonWithBlock.lesson.id}`}
+            testHref={
+              platformFeatures.testsPath &&
+              `/${locale}/${platformFeatures.testsPath}?block=${lessonWithBlock.block.id}&lesson=${lessonWithBlock.lesson.id}#test-${lessonWithBlock.lesson.id}`
+            }
           />
         ) : (
           <LessonInDevelopment
-            blockTitle={lessonWithBlock.block.title}
+            blockTitle={formatBlockTitleWithNumber(lessonWithBlock.block)}
             lessonTitle={lessonWithBlock.lesson.title}
           />
         )}

@@ -1,0 +1,39 @@
+#loadG:hover:not(:has(.opt:hover)) .opt:last-of-type,
+#tonnageMap:hover:not(:has(.term:hover)) .term:nth-child(1 of .term) {
+  & > :is(.fx, .hl, .desc) {
+    opacity: 1;
+  }
+  & > .chip {
+    stroke: #16283d;
+    stroke-width: 1.5;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #loadG .opt:hover .fx,
+  #loadG:hover:not(:has(.opt:hover)) .opt:last-of-type .fx {
+    transform-origin: 240px 168px;
+    animation: show-gravity-shift 780ms ease-out both;
+  }
+  #tonnageMap .term:hover .hl,
+  #tonnageMap:hover:not(:has(.term:hover)) .term:nth-child(1 of .term) .hl {
+    animation: reveal-measurement 780ms ease-out both;
+  }
+}
+
+@keyframes show-gravity-shift {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes reveal-measurement {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}

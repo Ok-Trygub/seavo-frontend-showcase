@@ -1,5 +1,5 @@
 'use client';
-import { FC } from 'react';
+import { type FC } from 'react';
 import { LuShieldCheck } from 'react-icons/lu';
 import ModalDialog from '@/components/ModalDialog/ModalDialog';
 import PrimaryButton from '@/components/PrimaryButton/PrimaryButton';
@@ -31,9 +31,7 @@ const TwoFactorAuthenticationModal: FC<TwoFactorAuthenticationModalProps> = ({
       autoFocus
       className="my-5 h-9 w-full rounded-[10px] border border-border-strong bg-background/70 pl-[0.55em] text-center text-lg font-semibold tracking-[0.55em] tabular-nums shadow-inner placeholder:text-muted-foreground focus:border-input-focus-border focus:outline-none"
     />
-    <PrimaryButton tone="brand" className={authButtonClasses}>
-      Підтвердити вхід
-    </PrimaryButton>
+    <PrimaryButton className={authButtonClasses}>Підтвердити вхід</PrimaryButton>
     <div className="mt-4 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-[13px] text-muted-foreground">
       Не отримали код?
       <button type="button" className="cursor-pointer font-medium text-accent hover:underline">

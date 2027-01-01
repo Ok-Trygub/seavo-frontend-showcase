@@ -1,7 +1,7 @@
 'use client';
 import {
   createContext,
-  FC,
+  type FC,
   useCallback,
   useContext,
   useEffect,

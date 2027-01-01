@@ -1,4 +1,4 @@
-import { FC, InputHTMLAttributes } from 'react';
+import { type FC, type InputHTMLAttributes } from 'react';
 interface TextInputProps extends InputHTMLAttributes<HTMLInputElement> {
   label?: string;
   error?: boolean;

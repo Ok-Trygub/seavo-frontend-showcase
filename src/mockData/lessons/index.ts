@@ -14,9 +14,9 @@ export function createLessonContent(locale: Locale, diagrams: Record<DiagramName
     type: 'paragraph',
     text: text(uk, en),
   });
-  const heading = (num: string, uk: string, en: string): LessonContentBlock => ({
+  const heading = (sectionNumber: string, uk: string, en: string): LessonContentBlock => ({
     type: 'heading',
-    num,
+    sectionNumber,
     text: text(uk, en),
   });
   const content: Partial<Record<string, LessonContent>> = {};
@@ -67,7 +67,7 @@ export function createLessonContent(locale: Locale, diagrams: Record<DiagramName
       {
         type: 'figure',
         svg: diagrams.shipTonnageSvg,
-        hoverAnimated: true,
+        animation: 'interactive',
         caption: text(
           'Порівняйте Draft і Freeboard. Обидві відстані відкладено від ватерлінії, одну вниз до кіля, іншу вгору до палуби надводного борту.',
           'Compare Draft and Freeboard. From the waterline one distance runs down to the keel, the other up to the freeboard deck.',
@@ -92,14 +92,14 @@ export function createLessonContent(locale: Locale, diagrams: Record<DiagramName
         rows: [
           {
             term: 'Draft / Draught',
-            def: text(
+            definition: text(
               'Осадка. Два варіанти написання одного терміна.',
               'Two spellings for the vertical distance from the keel to the waterline.',
             ),
           },
           {
             term: 'DWT',
-            def: text(
+            definition: text(
               'Дедвейт. Враховує також пальне, воду й запаси.',
               'Deadweight includes fuel, water and stores as well as cargo.',
             ),
@@ -108,14 +108,35 @@ export function createLessonContent(locale: Locale, diagrams: Record<DiagramName
       },
       {
         type: 'recap',
-        title: text('Як читати наступну картку', 'Reading the next profile'),
+        title: text('Перевірте себе', 'Self-check questions'),
         items: [
-          text('Знайдіть одиниці вимірювання.', 'Identify the units.'),
-          text(
-            'Визначте напрямок і початкову точку вимірювання.',
-            'Identify the direction and starting point.',
-          ),
-          text('Уточніть, на який момент наведено осадку.', 'Check when the draught was recorded.'),
+          {
+            question: text(
+              'Що слід перевірити перед порівнянням розмірів?',
+              'What should you check before comparing dimensions?',
+            ),
+            answer: text('Знайдіть одиниці вимірювання.', 'Identify the units.'),
+          },
+          {
+            question: text(
+              'Як визначити, звідки та куди ведеться вимірювання?',
+              'What defines the orientation of a measurement?',
+            ),
+            answer: text(
+              'Визначте напрямок і початкову точку вимірювання.',
+              'Identify the direction and starting point.',
+            ),
+          },
+          {
+            question: text(
+              'Що потрібно уточнити щодо осадки?',
+              'What should you check about the draught reading?',
+            ),
+            answer: text(
+              'Уточніть, на який момент наведено осадку.',
+              'Check when the draught was recorded.',
+            ),
+          },
         ],
       },
     ],
@@ -172,6 +193,7 @@ export function createLessonContent(locale: Locale, diagrams: Record<DiagramName
       {
         type: 'figure',
         svg: diagrams.hoggingAndSaggingSvg,
+        animation: 'automatic',
         caption: text(
           'Умовний вигин перебільшено. Порівнюйте середину з кінцями корпусу.',
           'Bending is exaggerated. Compare the middle with the ends of the hull.',
@@ -182,14 +204,14 @@ export function createLessonContent(locale: Locale, diagrams: Record<DiagramName
         rows: [
           {
             term: 'Hogging',
-            def: text(
+            definition: text(
               'Середина вигнута вгору відносно кінців.',
               'The middle bends upwards relative to the ends.',
             ),
           },
           {
             term: 'Sagging',
-            def: text(
+            definition: text(
               'Середина прогнута вниз відносно кінців.',
               'The middle bends downwards relative to the ends.',
             ),
@@ -232,10 +254,10 @@ export function createLessonContent(locale: Locale, diagrams: Record<DiagramName
       {
         type: 'figure',
         svg: diagrams.loadingCentreOfGravityShiftSvg,
-        hoverAnimated: true,
+        animation: 'interactive',
         caption: text(
-          'Наведіть на Shift weight to one side. Точка G′ зміщується в бік переміщення вантажу. Порівняйте з Load high, де G′ опиняється вище.',
-          'Hover over Shift weight to one side. G′ moves towards the shifted load. Compare Load high, where G′ appears higher.',
+          'Наведіть або натисніть на Shift weight to one side. Точка G′ зміщується в бік переміщення вантажу. Порівняйте з Load high, де G′ опиняється вище.',
+          'Hover over or tap Shift weight to one side. G′ moves towards the shifted load. Compare Load high, where G′ appears higher.',
         ),
       },
       heading('03', 'Що змінюється, коли маса зникає?', 'What happens when mass leaves?'),
@@ -245,17 +267,38 @@ export function createLessonContent(locale: Locale, diagrams: Record<DiagramName
       ),
       {
         type: 'recap',
-        title: text('Три способи передбачити напрямок', 'Three ways to predict the direction'),
+        title: text('Перевірте себе', 'Self-check questions'),
         items: [
-          text('Додали масу — до місця додавання.', 'Add mass and the centre moves towards it.'),
-          text(
-            'Пересунули масу — у той самий бік.',
-            'Shift mass and the centre moves in the same direction.',
-          ),
-          text(
-            'Прибрали масу — від місця вилучення.',
-            'Remove mass and the centre moves away from its former position.',
-          ),
+          {
+            question: text(
+              'Куди зміститься центр ваги після додавання маси?',
+              'Which way does the centre of gravity move when mass is added?',
+            ),
+            answer: text(
+              'Додали масу — до місця додавання.',
+              'Add mass and the centre moves towards it.',
+            ),
+          },
+          {
+            question: text(
+              'Як зміститься центр ваги при переміщенні маси?',
+              'Which way does the centre of gravity move when mass shifts?',
+            ),
+            answer: text(
+              'Пересунули масу — у той самий бік.',
+              'Shift mass and the centre moves in the same direction.',
+            ),
+          },
+          {
+            question: text(
+              'Що відбувається з центром ваги при знятті маси?',
+              'What happens to the centre of gravity when mass is removed?',
+            ),
+            answer: text(
+              'Прибрали масу — від місця вилучення.',
+              'Remove mass and the centre moves away from its former position.',
+            ),
+          },
         ],
       },
     ],
@@ -275,6 +318,7 @@ export function createLessonContent(locale: Locale, diagrams: Record<DiagramName
       {
         type: 'figure',
         svg: diagrams.animatedRightingArmCurveSvg,
+        animation: 'automatic',
         caption: text(
           'На спадній ділянці цієї кривої зі збільшенням кута значення GZ зменшується.',
           'On the descending part of this curve, GZ falls as the angle increases.',

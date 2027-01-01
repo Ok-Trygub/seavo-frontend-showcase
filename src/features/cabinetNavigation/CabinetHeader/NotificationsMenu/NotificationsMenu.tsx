@@ -1,5 +1,5 @@
 'use client';
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import { LuChevronDown, LuX } from 'react-icons/lu';
 import { useLocale } from '@/providers/locale-provider';
 import type { AppNotification } from '@/mockData/types/notification';

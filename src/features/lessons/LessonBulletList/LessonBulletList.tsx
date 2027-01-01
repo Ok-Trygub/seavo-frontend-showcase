@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { type FC } from 'react';
 import FormattedLessonText from '@/features/lessons/FormattedLessonText/FormattedLessonText';
 interface LessonBulletListProps {
   bulletPoints: string[];
@@ -6,8 +6,8 @@ interface LessonBulletListProps {
 const LessonBulletList: FC<LessonBulletListProps> = ({ bulletPoints }) => (
   <ul className="flex flex-col gap-2.5">
     {bulletPoints.map((bulletText) => (
-      <li key={bulletText} className="flex gap-3">
-        <span className="mt-2 size-1.5 shrink-0 rounded-sm bg-(image:--lesson-bullet)" />
+      <li key={bulletText} className="flex gap-2.5">
+        <span className="lesson-bullet mt-[calc(0.5lh-3px)] size-[6px] shrink-0 rounded-full bg-(image:--lesson-bullet)" />
         <span>
           <FormattedLessonText text={bulletText} />
         </span>

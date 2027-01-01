@@ -1,4 +1,4 @@
-import { FC, type ButtonHTMLAttributes } from 'react';
+import { type FC, type ButtonHTMLAttributes } from 'react';
 import {
   buttonBaseClasses,
   buttonSizeClasses,

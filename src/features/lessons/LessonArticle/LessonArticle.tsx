@@ -1,33 +1,62 @@
 'use client';
-import { useRouter } from 'next/navigation';
-import { FC } from 'react';
+import ButtonLink from '@/components/ButtonLink/ButtonLink';
+import { type FC } from 'react';
 import type { LessonContent } from '@/mockData/types/lessonContent';
-import PrimaryButton from '@/components/PrimaryButton/PrimaryButton';
+import { buttonSizeClasses } from '@/components/PrimaryButton/PrimaryButton.styles';
 import { useLocale } from '@/providers/locale-provider';
 import LessonArticleBlock from '@/features/lessons/LessonArticleBlock/LessonArticleBlock';
 interface LessonArticleProps {
   lessonContent: LessonContent;
-  testHref: string;
+  testHref: string | null;
 }
 const LessonArticle: FC<LessonArticleProps> = ({ lessonContent, testHref }) => {
-  const router = useRouter();
   const { translate } = useLocale();
   return (
-    <article className="flex flex-col gap-4 rounded-2xl border border-(--lesson-card-border) bg-(--lesson-card-background) bg-(image:--lesson-card-gradient) shadow-(--lesson-card-shadow) px-6 py-7 text-[15px] leading-[1.8] backdrop-blur-[10px] text-(--lesson-text) sm:px-8">
-      <p className="text-xs font-semibold tracking-[0.14em] uppercase text-(--lesson-eyebrow)">
-        {lessonContent.eyebrow}
-      </p>
-      <h1 className="font-heading text-2xl font-medium text-(--lesson-heading)">
-        {lessonContent.lessonLabel} · {lessonContent.title}
-      </h1>
-      <p className="text-[14px] text-(--lesson-muted)">{lessonContent.lead}</p>
-      {lessonContent.blocks.map((block, contentBlockIndex) => (
-        <LessonArticleBlock key={contentBlockIndex} block={block} />
-      ))}
-      <div className="flex justify-center border-t border-(--lesson-divider) pt-5">
-        <PrimaryButton onClick={() => router.push(testHref)}>
-          {translate('lesson.takeTest')}
-        </PrimaryButton>
+    <article className="lesson-article @container grid min-w-0 grid-cols-1 gap-4 text-[15px] leading-[1.75] text-(--lesson-text) sm:text-base sm:leading-[1.75]">
+      <header className="continue-card rounded-2xl px-4 py-5 sm:px-8 sm:py-7">
+        <div className="grid grid-cols-[1fr_min(100%,76ch)_1fr]">
+          <div className="col-start-2 col-end-4 flex flex-wrap items-center justify-between gap-2">
+            <p className="text-[11px] font-semibold tracking-widest text-accent uppercase">
+              {lessonContent.eyebrow}
+            </p>
+            {testHref && <ButtonLink href={testHref}>{translate('lesson.takeTest')}</ButtonLink>}
+          </div>
+          <h1 className="col-start-2 mt-3 font-heading text-xl leading-tight font-semibold text-foreground sm:text-2xl">
+            {lessonContent.lessonLabel} · {lessonContent.title}
+          </h1>
+          <p className="col-start-2 mt-3 text-justify text-sm leading-relaxed">
+            {lessonContent.lead}
+          </p>
+        </div>
+      </header>
+      <div className="min-w-0 rounded-2xl border border-(--lesson-card-border) bg-(--lesson-card-background) bg-(image:--lesson-card-gradient) px-4 py-6 shadow-(--lesson-card-shadow) sm:px-8 sm:pt-8">
+        <div className="lesson-reading-column">
+          {lessonContent.blocks.map((block, index) => (
+            <LessonArticleBlock
+              key={block.type === 'heading' ? block.sectionNumber : `${block.type}-${index}`}
+              block={block}
+            />
+          ))}
+        </div>
+        <footer className="mt-7 flex items-center justify-between gap-3 border-t border-(--lesson-divider) pt-5 text-xs text-(--lesson-muted)">
+          <span>
+            {lessonContent.lessonLabel} · {lessonContent.title}
+          </span>
+          <button
+            type="button"
+            className={`${buttonSizeClasses.xs} lesson-scroll-top`}
+            onClick={() =>
+              window.scrollTo({
+                top: 0,
+                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                  ? 'instant'
+                  : 'smooth',
+              })
+            }
+          >
+            {translate('lesson.backToTop')}
+          </button>
+        </footer>
       </div>
     </article>
   );

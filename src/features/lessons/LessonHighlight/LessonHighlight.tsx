@@ -1,68 +1,55 @@
-import { FC, ReactNode } from 'react';
-import { LuInfo, LuLightbulb } from 'react-icons/lu';
-import type { IconType } from 'react-icons';
+import { type FC, type ReactNode } from 'react';
+import { LuLightbulb, LuTriangleAlert } from 'react-icons/lu';
 import type { LessonHighlightVariant } from '@/mockData/types/lessonContent';
+import { useLocale } from '@/providers/locale-provider';
 type LessonHighlightProps = {
   variant: LessonHighlightVariant;
   title: string;
   children: ReactNode;
 };
-const highlightStylesByVariant: Record<
-  LessonHighlightVariant,
-  {
-    label: string;
-    containerClasses: string;
-    labelColorClass: string;
-    iconBadgeClasses?: string;
-    icon?: IconType;
-  }
-> = {
+const highlightStylesByVariant = {
   tip: {
-    label: 'Порада',
-    containerClasses:
-      'rounded-2xl border border-(--lesson-tip-border) bg-(--lesson-tip-background)',
-    labelColorClass: 'text-(--lesson-tip-text)',
-    iconBadgeClasses: 'bg-(--lesson-tip-background) text-(--lesson-tip-text)',
+    label: 'lesson.tip',
+    surface: 'bg-(--lesson-tip-background)',
+    accent: 'text-(--lesson-tip-text)',
     icon: LuLightbulb,
   },
   trap: {
-    label: 'Типова помилка',
-    containerClasses:
-      'rounded-r-2xl border-l-2 border-(--lesson-trap-border) bg-(--lesson-trap-background) bg-(image:--lesson-trap-surface) shadow-(--lesson-trap-shadow)',
-    labelColorClass: 'text-(--lesson-trap-text)',
+    label: 'lesson.commonMistake',
+    surface: 'bg-(image:--lesson-trap-surface) [figure+&]:mt-4',
+    accent: 'text-(--lesson-trap-text) uppercase',
+    icon: LuTriangleAlert,
   },
   key: {
-    label: 'Важливе',
-    containerClasses:
-      'rounded-2xl border border-(--lesson-key-border) bg-(--lesson-key-background) bg-(image:--lesson-key-surface) shadow-(--lesson-key-shadow)',
-    labelColorClass: 'text-(--lesson-key-text)',
-    iconBadgeClasses: 'bg-(--lesson-key-background) text-(--lesson-key-text)',
-    icon: LuInfo,
+    label: 'lesson.important',
+    surface: 'bg-(image:--lesson-key-surface) [figure+&]:mt-4',
+    accent: 'text-(--lesson-key-text) uppercase',
+    icon: LuLightbulb,
   },
-};
+} as const;
 const LessonHighlight: FC<LessonHighlightProps> = ({ variant, title, children }) => {
-  const {
-    label,
-    containerClasses,
-    labelColorClass,
-    iconBadgeClasses,
-    icon: HighlightIcon,
-  } = highlightStylesByVariant[variant];
+  const { translate } = useLocale();
+  const { label, surface, accent, icon: HighlightIcon } = highlightStylesByVariant[variant];
   return (
-    <div className={`flex gap-3.5 p-4 ${containerClasses}`}>
-      {HighlightIcon && iconBadgeClasses && (
-        <span className={`grid size-9 shrink-0 place-items-center rounded-lg ${iconBadgeClasses}`}>
-          <HighlightIcon className="size-4.5" aria-hidden="true" />
-        </span>
-      )}
-      <div>
-        <p className={`mb-1 text-xs font-bold uppercase tracking-[0.08em] ${labelColorClass}`}>
-          {label}
+    <aside
+      data-highlight={variant}
+      className={`rounded-[14px] px-[19px] py-[17px] shadow-[inset_0_1px_0_rgb(255_255_255/0.06)] ${surface}`}
+    >
+      <div className="mx-auto max-w-[72ch]">
+        <p
+          className={`flex font-semibold ${variant === 'tip' ? 'items-center gap-2.5 text-sm' : 'items-end gap-2 text-[13px] leading-4'} ${accent}`}
+        >
+          <HighlightIcon className={variant === 'tip' ? 'size-4.5' : 'size-4'} aria-hidden />
+          {translate(label)}
         </p>
-        <p className="mb-1 font-semibold text-(--lesson-heading)">{title}</p>
-        <div className="text-[15px] text-(--lesson-text)">{children}</div>
+        <p className="mt-2 mb-1 text-[15px] font-semibold text-(--lesson-heading)">{title}</p>
+        <div
+          className={`leading-[1.65] text-(--lesson-text) ${variant === 'tip' ? 'text-[15px]' : 'text-justify text-[13.5px] sm:text-[14.5px]'}`}
+        >
+          {children}
+        </div>
       </div>
-    </div>
+    </aside>
   );
 };
 export default LessonHighlight;

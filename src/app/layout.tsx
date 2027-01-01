@@ -1,7 +1,7 @@
 import { ThemeProvider } from '@/providers/theme-provider';
 import { platformFonts } from '@/mockData/platform';
 import '@/app/styles/globals.css';
-import { ReactNode } from 'react';
+import { type ReactNode } from 'react';
 export default function RootLayout({
   children,
 }: Readonly<{

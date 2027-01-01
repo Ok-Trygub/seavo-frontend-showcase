@@ -12,20 +12,6 @@ export interface Course {
   gradient: GradientVariant;
   archived?: boolean;
 }
-export interface ContinueLesson {
-  courseTitle: LocalizedText;
-  moduleCurrent: number;
-  moduleTotal: number;
-  lessonTitle: LocalizedText;
-  progress: number;
-}
-export interface StudyEvent {
-  id: string;
-  date: LocalizedText;
-  kind: LocalizedText;
-  title: LocalizedText;
-  time: string;
-}
 export interface StudentProfile {
   greetingName: LocalizedText;
   shortName: LocalizedText;
@@ -33,7 +19,7 @@ export interface StudentProfile {
   role: LocalizedText;
   email: string;
 }
-export type LessonStatus = 'completed' | 'current' | 'open' | 'preview' | 'locked';
+export type LessonStatus = 'completed' | 'open' | 'preview' | 'locked';
 export interface Lesson {
   id: string;
   number: number;
@@ -41,27 +27,29 @@ export interface Lesson {
   status: LessonStatus;
   testScore?: number;
 }
-export type CourseBlockStatus = 'completed' | 'current' | 'locked';
+export type CourseBlockStatus = 'completed' | 'current' | 'open' | 'locked';
+export type CourseBlockIcon =
+  'ship' | 'crane' | 'hold' | 'water' | 'tools' | 'lifebuoy' | 'compass' | 'clipboard' | 'book';
 export interface CourseBlock {
+  icon?: CourseBlockIcon;
   id: string;
   title: LocalizedText;
   status: CourseBlockStatus;
   lessonsTotal: number;
-  lessonsOpened: number;
   lessonsDone: number;
-  currentLessonId?: string;
   testScore?: number;
   lessons: Lesson[];
   blockNumber: number;
 }
-export interface CourseDetail {
+export interface CourseWithExamAccess {
   id: string;
   title: LocalizedText;
   startDate: string;
   progress: number;
-  blocksOpened: number;
   blocksTotal: number;
   averageTestScore: number;
-  finalTestThreshold: number;
   blocks: CourseBlock[];
+  passingScore: number;
+  isFinalExamAvailable: boolean;
+  finalTestScore?: number;
 }

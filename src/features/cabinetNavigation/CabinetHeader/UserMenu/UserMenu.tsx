@@ -1,5 +1,5 @@
 'use client';
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { LuLogOut, LuSettings } from 'react-icons/lu';

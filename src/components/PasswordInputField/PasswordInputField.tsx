@@ -1,5 +1,5 @@
 'use client';
-import { InputHTMLAttributes, useId, useState } from 'react';
+import { type InputHTMLAttributes, useId, useState } from 'react';
 import {
   Controller,
   type Control,

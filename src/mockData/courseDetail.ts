@@ -1,9 +1,14 @@
-import type { CourseBlock, CourseDetail, Lesson, LocalizedText } from '@/mockData/types/course';
+import type {
+  CourseBlock,
+  CourseWithExamAccess,
+  Lesson,
+  LocalizedText,
+} from '@/mockData/types/course';
 export const localized = (uk: string, en: string): LocalizedText => ({ uk, en });
 export const currentLesson: Lesson = {
   id: 'a-changing-balance',
   number: 4,
-  status: 'current',
+  status: 'open',
   title: localized('Де точка рівноваги?', 'Where is the balance point?'),
 };
 const portLessons: Lesson[] = [
@@ -12,7 +17,7 @@ const portLessons: Lesson[] = [
     number: 1,
     title: localized('Як прочитати картку судна', 'Reading a vessel profile'),
     status: 'completed',
-    testScore: 80,
+    testScore: 70,
   },
   {
     id: 'alongside',
@@ -31,6 +36,8 @@ const motionLessons: Lesson[] = [
     testScore: 90,
   },
   currentLesson,
+];
+const observationLessons: Lesson[] = [
   {
     id: 'reading-a-moving-graph',
     number: 5,
@@ -44,33 +51,10 @@ const motionLessons: Lesson[] = [
     status: 'open',
   },
 ];
-const communicationLessons: Lesson[] = [
-  {
-    id: 'radio-alphabet',
-    number: 7,
-    title: localized('Алфавіт в ефірі', 'The radio alphabet'),
-    status: 'locked',
-  },
-  {
-    id: 'on-board-message',
-    number: 8,
-    title: localized('Коротке повідомлення з борту', 'A short message from the ship'),
-    status: 'locked',
-  },
-  {
-    id: 'logbook',
-    number: 9,
-    title: localized('Що записати в журнал', 'What goes in the logbook?'),
-    status: 'locked',
-  },
-];
-function describeBlock(
-  block: Omit<CourseBlock, 'lessonsTotal' | 'lessonsOpened' | 'lessonsDone'>,
-): CourseBlock {
+function describeBlock(block: Omit<CourseBlock, 'lessonsTotal' | 'lessonsDone'>): CourseBlock {
   return {
     ...block,
     lessonsTotal: block.lessons.length,
-    lessonsOpened: block.lessons.filter((lesson) => lesson.status !== 'locked').length,
     lessonsDone: block.lessons.filter((lesson) => lesson.status === 'completed').length,
   };
 }
@@ -80,40 +64,42 @@ const blocks = [
     blockNumber: 1,
     title: localized('Мова порту', 'The language of ports'),
     status: 'completed',
+    icon: 'crane',
     lessons: portLessons,
-    testScore: 90,
+    testScore: 85,
   }),
   describeBlock({
     id: 'motion',
     blockNumber: 2,
     title: localized('Судно в русі', 'A ship in motion'),
     status: 'current',
+    icon: 'ship',
     lessons: motionLessons,
-    currentLessonId: currentLesson.id,
   }),
   describeBlock({
-    id: 'communication',
+    id: 'observations',
     blockNumber: 3,
-    title: localized('Зв’язок у морі', 'Communication at sea'),
-    status: 'locked',
-    lessons: communicationLessons,
+    title: localized('Від графіка до звіту', 'From graph to report'),
+    status: 'open',
+    icon: 'clipboard',
+    lessons: observationLessons,
   }),
 ];
 export const lessons = blocks.flatMap((block) => block.lessons);
 const scores = lessons.flatMap((lesson) =>
   lesson.testScore === undefined ? [] : [lesson.testScore],
 );
-export const courseDetail: CourseDetail = {
+export const courseDetail: CourseWithExamAccess = {
   id: 'maritime-fundamentals',
   title: localized('Maritime Fundamentals', 'Maritime Fundamentals'),
-  startDate: '01.06.2026',
+  startDate: '31.12.2026',
   progress: Math.round(
     (100 * lessons.filter((lesson) => lesson.status === 'completed').length) / lessons.length,
   ),
-  blocksOpened: blocks.filter((block) => block.status !== 'locked').length,
   blocksTotal: blocks.length,
   averageTestScore: Math.round(scores.reduce((sum, score) => sum + score, 0) / scores.length),
-  finalTestThreshold: 80,
+  passingScore: 80,
+  isFinalExamAvailable: false,
   blocks,
 };
 export function findLessonWithBlock(lessonId: string) {
@@ -123,7 +109,10 @@ export function findLessonWithBlock(lessonId: string) {
   }
   return null;
 }
-export const defaultExpandedBlockId = blocks.find((block) => block.status === 'current')?.id;
+export const defaultSelectedBlockId = blocks.find((block) => block.status === 'current')?.id;
 export function isCourseAvailable(courseId: string) {
   return courseId === courseDetail.id;
+}
+export function formatBlockTitleWithNumber({ blockNumber, title }: CourseBlock) {
+  return localized(`Блок ${blockNumber} · ${title.uk}`, `Block ${blockNumber} · ${title.en}`);
 }

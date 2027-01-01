@@ -1,18 +1,23 @@
-import { FC } from 'react';
-import type { IconBaseProps, IconType } from 'react-icons';
-import type { GradientVariant } from '@/mockData/types/course';
-type IconBadgeProps = IconBaseProps & {
-  icon: IconType;
-  gradient?: GradientVariant;
-};
-const IconBadge: FC<IconBadgeProps> = ({ icon: Icon, gradient = 'brand', ...iconProps }) => {
-  return (
-    <span
-      className={`inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-on-gradient ${gradient === 'brand' ? 'brand-gradient-diagonal' : 'teal-gradient-diagonal'}`}
-      aria-hidden="true"
-    >
-      <Icon {...iconProps} />
-    </span>
-  );
-};
+import type { FC, ComponentPropsWithoutRef } from 'react';
+import { badgeSurfaces } from '@/components/IconBadge/IconBadge.styles';
+interface IconBadgeProps extends ComponentPropsWithoutRef<'span'> {
+  variant?: keyof typeof badgeSurfaces;
+  tone?: 'blue' | 'green' | 'amber' | 'steel' | 'indigo';
+}
+const IconBadge: FC<IconBadgeProps> = ({
+  variant = 'glass',
+  tone = 'blue',
+  className = '',
+  children,
+  ...props
+}) => (
+  <span
+    aria-hidden
+    data-tone={tone}
+    className={`${badgeSurfaces[variant]} ${className}`}
+    {...props}
+  >
+    {children}
+  </span>
+);
 export default IconBadge;

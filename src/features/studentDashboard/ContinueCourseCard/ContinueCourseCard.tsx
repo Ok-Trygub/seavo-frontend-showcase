@@ -1,71 +1,34 @@
 'use client';
-import { FC } from 'react';
-import Link from 'next/link';
-import ProgressBar from '@/components/ProgressBar/ProgressBar';
-import {
-  buttonBaseClasses,
-  buttonSizeClasses,
-  buttonToneClasses,
-  buttonVariantClasses,
-} from '@/components/PrimaryButton/PrimaryButton.styles';
+import type { FC } from 'react';
+import ButtonLink from '@/components/ButtonLink/ButtonLink';
+import ProgressRing from '@/components/ProgressRing/ProgressRing';
 import { useLocale } from '@/providers/locale-provider';
-import type { LocalizedText } from '@/mockData/types/course';
-import type { TranslationKey } from '@/locales/index';
-type CourseProgressSummary = {
-  openedBlockCount: number;
-  totalBlockCount: number;
-  progressPercent: number;
-};
-type ContinueCourseCardProps = {
-  cardTitle: TranslationKey;
-  courseTitle: LocalizedText;
-  href: string;
-  courseProgress?: CourseProgressSummary;
-};
-const ContinueCourseCard: FC<ContinueCourseCardProps> = ({
-  cardTitle,
-  courseTitle,
-  href,
-  courseProgress,
-}) => {
+import type { CourseWithExamAccess } from '@/mockData/types/course';
+interface ContinueCourseCardProps {
+  course: Pick<CourseWithExamAccess, 'id' | 'title' | 'progress'>;
+}
+const ContinueCourseCard: FC<ContinueCourseCardProps> = ({ course }) => {
   const { locale, translate, localize } = useLocale();
   return (
-    <div className="continue-card block rounded-2xl px-5 py-4">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-accent">
-        {translate(cardTitle)}
-      </p>
-      <div className="mt-2 flex flex-wrap items-center gap-4">
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-[15px] font-semibold text-foreground">
-            {localize(courseTitle)}
-          </p>
-          {courseProgress && (
-            <p className="mt-0.5 truncate text-sm text-muted-foreground">
-              {translate('home.availableSummary', {
-                opened: courseProgress.openedBlockCount,
-                total: courseProgress.totalBlockCount,
-                progress: courseProgress.progressPercent,
-              })}
-            </p>
-          )}
-        </div>
-        <Link
-          href={`/${locale}${href}`}
-          className={`${buttonBaseClasses} ${buttonVariantClasses.gradient} ${buttonToneClasses.electric} ${buttonSizeClasses.sm} shrink-0`}
-        >
-          {translate('continue.action')}
-        </Link>
+    <section className="continue-card flex flex-wrap items-center gap-4 rounded-2xl p-4 sm:gap-6 sm:px-6 sm:py-5">
+      <ProgressRing value={course.progress} label={translate('course.progressLabel')} />
+
+      <div className="min-w-0 flex-[1_1_190px]">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-accent">
+          {translate('continue.eyebrow')}
+        </p>
+        <h2 className="mt-2 font-heading text-xl font-semibold leading-tight sm:text-[22px]">
+          {localize(course.title)}
+        </h2>
+
+        <p className="mt-1 text-[13px] font-semibold text-muted-foreground sm:text-sm">
+          {translate('home.courseStartDate', { date: '31.12.2026' })}
+        </p>
       </div>
-      {courseProgress && (
-        <div className="mt-3">
-          <ProgressBar
-            segmented
-            value={courseProgress.progressPercent}
-            label={translate('course.progressLabel')}
-          />
-        </div>
-      )}
-    </div>
+      <ButtonLink href={`/${locale}/courses/${course.id}`} className="ml-auto shrink-0 self-start">
+        {translate('continue.action')}
+      </ButtonLink>
+    </section>
   );
 };
 export default ContinueCourseCard;

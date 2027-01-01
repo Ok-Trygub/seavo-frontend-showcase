@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { type FC } from 'react';
 import { LuBox, LuDroplets, LuFilter } from 'react-icons/lu';
 import type { IconType } from 'react-icons';
 import type { ConceptCardIcon, ConceptCard } from '@/mockData/types/lessonContent';
@@ -17,6 +17,7 @@ const LessonConceptCards: FC<LessonConceptCardsProps> = ({ conceptCards }) => (
       return (
         <div
           key={conceptCard.title}
+          data-lesson-concept-card
           className="rounded-2xl border border-(--lesson-inner-card-border) bg-(--lesson-inner-card-background) p-4"
         >
           <span className="grid size-9 place-items-center rounded-[10px] bg-(--lesson-term-soft) text-(--lesson-icon)">

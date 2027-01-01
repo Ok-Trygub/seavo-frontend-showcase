@@ -1,4 +1,4 @@
-import { FC, InputHTMLAttributes } from 'react';
+import { type FC, type InputHTMLAttributes } from 'react';
 import { LuCheck } from 'react-icons/lu';
 interface CheckboxProps extends InputHTMLAttributes<HTMLInputElement> {
   label?: string;

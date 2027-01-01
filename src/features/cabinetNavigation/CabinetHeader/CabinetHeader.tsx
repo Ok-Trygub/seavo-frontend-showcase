@@ -1,9 +1,10 @@
 'use client';
-import { FC, useState } from 'react';
-import { LuBell } from 'react-icons/lu';
+import { type FC, useState } from 'react';
+import { LuBell, LuMenu, LuX } from 'react-icons/lu';
 import { useLocale } from '@/providers/locale-provider';
-import { student } from '@/mockData/dashboard';
+import { myCourses, student } from '@/mockData/dashboard';
 import { notifications } from '@/mockData/notifications';
+import CabinetSidebar from '@/features/cabinetNavigation/CabinetSidebar/CabinetSidebar';
 import PlatformLogo from '@/features/cabinetNavigation/CabinetHeader/PlatformLogo/PlatformLogo';
 import NotificationsMenu from '@/features/cabinetNavigation/CabinetHeader/NotificationsMenu/NotificationsMenu';
 import ThemeToggle from '@/features/cabinetNavigation/CabinetHeader/ThemeToggle/ThemeToggle';
@@ -20,7 +21,27 @@ const CabinetHeader: FC = () => {
       data-header
       className="fixed inset-x-0 top-0 z-50 flex h-16 items-center justify-between gap-3 bg-header px-5 bg-(image:--header-surface-gradient) shadow-(--header-shadow)"
     >
-      <PlatformLogo showFullLogo />
+      <div className="flex items-center gap-1.5">
+        <PlatformLogo />
+        <div className="group sm:hidden">
+          <button
+            type="button"
+            popoverTarget="mobile-navigation"
+            aria-label={translate('sidebar.menu')}
+            className="flex size-11 cursor-pointer items-center justify-center rounded-lg text-foreground hover:bg-hover"
+          >
+            <LuMenu className="size-5 group-has-[:popover-open]:hidden" aria-hidden="true" />
+            <LuX className="hidden size-5 group-has-[:popover-open]:block" aria-hidden="true" />
+          </button>
+          <div
+            id="mobile-navigation"
+            popover="auto"
+            className="fixed inset-auto top-16 left-0 m-0 max-h-[calc(100dvh-4rem)] w-[min(290px,88vw)] overflow-y-auto overscroll-contain bg-transparent p-0 text-foreground backdrop:top-16 backdrop:bg-black/40 sm:hidden"
+          >
+            <CabinetSidebar courses={myCourses} isMobile />
+          </div>
+        </div>
+      </div>
       <div className="flex items-center gap-3">
         <div className="relative">
           <button

@@ -1,5 +1,5 @@
 'use client';
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import Checkbox from '@/components/Checkbox/Checkbox';
 import PrimaryButton from '@/components/PrimaryButton/PrimaryButton';
 import { useLocale } from '@/providers/locale-provider';

@@ -1,5 +1,5 @@
 'use client';
-import { FC } from 'react';
+import { type FC } from 'react';
 import { LuMoon, LuSun } from 'react-icons/lu';
 import { useTheme } from '@/providers/theme-provider';
 import { useLocale } from '@/providers/locale-provider';

@@ -1,5 +1,5 @@
 'use client';
-import { FC, useState } from 'react';
+import { type FC, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useForm, type UseFormRegister } from 'react-hook-form';
 import PrimaryButton from '@/components/PrimaryButton/PrimaryButton';
@@ -140,7 +140,7 @@ const LoginForm: FC<LoginFormProps> = ({ guestAccount }) => {
           {errors.password?.message}
         </p>
       </div>
-      <PrimaryButton type="submit" tone="brand" className={authButtonClasses}>
+      <PrimaryButton type="submit" className={authButtonClasses}>
         Увійти
       </PrimaryButton>
 

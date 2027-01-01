@@ -1,25 +1,85 @@
+.section-switch {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(346px, 100%);
+  height: 39px;
+  overflow: hidden;
+  border: 1px solid var(--section-switch-border);
+  border-radius: 13px;
+  background: var(--section-switch-background);
+  box-shadow: 0 4px 9px -5px var(--section-switch-shadow);
+  color: var(--section-switch-text);
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+  }
+
+  &::before {
+    inset: 0 50% 0 0;
+    z-index: -1;
+    background: linear-gradient(115deg, #086e72, #225b80);
+    box-shadow:
+      inset 0 1px 1px #fff7,
+      inset 0 -3px 4px #041e3966;
+  }
+
+  &:has(> button:last-child[aria-pressed='true'])::before {
+    transform: translateX(100%);
+  }
+
+  &::after {
+    inset: 0 auto 0 50%;
+    width: 1px;
+    background: var(--section-switch-border);
+  }
+
+  & > button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 550;
+    cursor: pointer;
+    outline-offset: -3px;
+
+    &[aria-pressed='true'] {
+      color: #fff;
+      font-weight: 700;
+    }
+
+    &:hover {
+      background: #7fa8bd17;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &::before {
+      transition: transform 230ms;
+    }
+  }
+
+  @media (width < 40rem) {
+    width: 100%;
+
+    & > button {
+      gap: 4px;
+      font-size: 12px;
+    }
+  }
+}
+
 @utility brand-gradient {
   background-image: linear-gradient(90deg, var(--gradient-from), var(--gradient-to));
 }
 
 @utility brand-gradient-diagonal {
   background-image: var(--bullet-gradient-brand);
-}
-
-@utility teal-gradient {
-  background-image: linear-gradient(90deg, var(--gradient-teal-from), var(--gradient-teal-to));
-}
-
-@utility teal-gradient-diagonal {
-  background-image: var(--bullet-gradient-teal);
-}
-
-@utility warning-gradient-diagonal {
-  background-image: linear-gradient(
-    135deg,
-    var(--gradient-warning-from),
-    var(--gradient-warning-to)
-  );
 }
 
 @utility button-volume {
@@ -53,26 +113,31 @@
   --button-tone-text: var(--button-tone-sapphire-text);
 }
 
-@utility gradient-border {
-  border: 1px solid transparent;
-  background:
-    linear-gradient(var(--card-background-solid), var(--card-background-solid)) padding-box,
-    linear-gradient(
-        135deg,
-        color-mix(in srgb, var(--gradient-from) 45%, transparent),
-        color-mix(in srgb, var(--gradient-to) 45%, transparent)
-      )
-      border-box;
-  box-shadow:
-    var(--card-shadow),
-    0 0 28px -6px color-mix(in srgb, var(--gradient-from) 30%, transparent);
-}
-
 @utility continue-card {
   border: 1px solid transparent;
   background: var(--continue-card-background);
   box-shadow: var(--continue-card-highlight);
   backdrop-filter: blur(10px);
+}
+
+@utility glass-panel-soft {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid transparent;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+    border: 1px solid var(--tile-glass-border);
+    background-color: var(--tile-glass-background);
+    background-image: var(--tile-glass-surface);
+    box-shadow: var(--tile-glass-shadow);
+    opacity: 0.4;
+  }
 }
 
 @utility glass-card {
@@ -82,12 +147,6 @@
 
 @utility page-glow {
   background-image: var(--page-glow);
-}
-
-@utility archive-gradient {
-  background-image: var(--archive-gradient);
-  color: var(--archive-text);
-  box-shadow: var(--archive-highlight);
 }
 
 @utility glass-edge {
@@ -110,22 +169,6 @@
   backdrop-filter: blur(10px);
 }
 
-@utility status-chip-success {
-  border: 1px solid var(--status-chip-success-border);
-  background-color: var(--status-chip-success-surface);
-  background-image: var(--glass-volume-gradient);
-  box-shadow: var(--status-chip-highlight);
-  backdrop-filter: blur(8px);
-}
-
-@utility status-chip-warning {
-  border: 1px solid var(--status-chip-warning-border);
-  background-color: var(--status-chip-warning-surface);
-  background-image: var(--glass-volume-gradient);
-  box-shadow: var(--status-chip-highlight);
-  backdrop-filter: blur(8px);
-}
-
 @utility popover-glass {
   border-color: var(--glass-edge-border);
   background-color: var(--popover-background);
@@ -140,4 +183,57 @@
     var(--sidebar-active-surface) padding-box,
     var(--sidebar-active-rim) border-box;
   box-shadow: var(--sidebar-active-shadow);
+}
+
+@utility content-list-title {
+  @apply text-[13px] leading-relaxed font-medium sm:text-sm;
+}
+@utility content-list-description {
+  @apply block text-[11px] text-muted-foreground sm:text-xs;
+}
+@utility content-list-action {
+  @apply grid w-full cursor-pointer grid-cols-[auto_1fr_auto] items-center gap-x-2.5 gap-y-1.5 rounded-xl py-3 text-left transition-colors duration-200 hover:bg-hover/60 sm:flex sm:gap-3 sm:px-1.5;
+}
+@utility lesson-list-row {
+  @apply flex items-center gap-2.5 py-3 sm:gap-3 sm:pl-1.5;
+}
+@utility lesson-list-highlight {
+  @apply relative isolate before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:rounded-xl before:transition-colors before:duration-200 hover:before:bg-hover/60;
+}
+@utility progress-ring {
+  @apply shrink-0 rounded-full;
+  box-shadow: var(--ring-shadow);
+}
+@utility progress-ring-center {
+  @apply size-full rounded-full font-heading font-semibold;
+  background: var(--ring-center);
+  box-shadow: var(--ring-center-shadow);
+}
+
+@utility lesson-reading-column {
+  display: grid;
+  grid-template-columns: 1fr min(100%, 76ch) 1fr;
+  @apply gap-y-5;
+  & > :is(p, ul) {
+    @apply text-justify text-[13.5px] leading-[1.75] sm:text-[14.5px];
+  }
+  & > :not([data-lesson-recap]) {
+    grid-column-start: 2;
+  }
+  & > h2:not(:first-child) {
+    @apply mt-4;
+  }
+}
+@utility lesson-scroll-top {
+  @apply relative isolate shrink-0 cursor-pointer rounded-lg text-accent focus-visible:outline-2 focus-visible:outline-accent;
+  &::before {
+    content: '';
+    @apply pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-200;
+    border-radius: inherit;
+    background-image: var(--button-secondary-tinted-surface-hover);
+    box-shadow: var(--button-secondary-tinted-highlight);
+  }
+  &:hover::before {
+    opacity: 1;
+  }
 }

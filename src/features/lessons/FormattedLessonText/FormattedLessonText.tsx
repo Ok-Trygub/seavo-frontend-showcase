@@ -1,4 +1,4 @@
-import { FC, Fragment } from 'react';
+import { type FC, Fragment } from 'react';
 interface FormattedLessonTextProps {
   text: string;
 }
@@ -6,7 +6,7 @@ const FormattedLessonText: FC<FormattedLessonTextProps> = ({ text }) => (
   <>
     {text.split(/\*\*(.+?)\*\*/g).map((termSegment, termIndex) =>
       termIndex % 2 === 1 ? (
-        <strong key={termIndex} className="font-semibold text-(--lesson-term)">
+        <strong key={termIndex} className="font-semibold text-(--lesson-section-heading)">
           {termSegment}
         </strong>
       ) : (

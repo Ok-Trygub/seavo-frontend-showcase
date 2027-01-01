@@ -1,16 +1,14 @@
 import Image from 'next/image';
 import { bannerImage } from '@/mockData/platform';
-import { connection } from 'next/server';
 import ExamEligibilityCard from '@/features/studentDashboard/ExamEligibilityCard/ExamEligibilityCard';
 import LessonsToReview from '@/features/studentDashboard/LessonsToReview/LessonsToReview';
 import type { Locale } from '@/locales/config';
 import { translate } from '@/locales/translate';
 import { courseDetail } from '@/mockData/courseDetail';
-import { createStudyEvents, student, continueLessonId } from '@/mockData/dashboard';
+import { student } from '@/mockData/dashboard';
 import CabinetPageLayout from '@/features/cabinetNavigation/CabinetPageLayout/CabinetPageLayout';
-import CourseBlocksInProgress from '@/features/studentDashboard/CourseBlocksInProgress/CourseBlocksInProgress';
-import CompletedCourseBlocks from '@/features/studentDashboard/CompletedCourseBlocks/CompletedCourseBlocks';
-import UpcomingStudyEvents from '@/features/studentDashboard/UpcomingStudyEvents/UpcomingStudyEvents';
+import LearningProgressCard from '@/features/studentDashboard/LearningProgressCard/LearningProgressCard';
+import StudyPlanCard from '@/features/studentDashboard/StudyPlanCard/StudyPlanCard';
 import ContinueCourseCard from '@/features/studentDashboard/ContinueCourseCard/ContinueCourseCard';
 interface HomePageProps {
   params: Promise<{
@@ -18,7 +16,6 @@ interface HomePageProps {
   }>;
 }
 export default async function HomePage({ params }: HomePageProps) {
-  await connection();
   const { locale } = await params;
   return (
     <CabinetPageLayout
@@ -47,26 +44,21 @@ export default async function HomePage({ params }: HomePageProps) {
         </div>
       </div>
       <ContinueCourseCard
-        cardTitle="continue.eyebrow"
-        courseTitle={courseDetail.title}
-        courseProgress={{
-          openedBlockCount: courseDetail.blocksOpened,
-          totalBlockCount: courseDetail.blocksTotal,
-          progressPercent: courseDetail.progress,
-        }}
-        href={
-          continueLessonId
-            ? `/courses/${courseDetail.id}/lessons/${continueLessonId}`
-            : `/courses/${courseDetail.id}`
-        }
+        course={{ id: courseDetail.id, title: courseDetail.title, progress: courseDetail.progress }}
       />
-      <CourseBlocksInProgress course={courseDetail} />
-      <CompletedCourseBlocks course={courseDetail} />
-      <div className="grid gap-3 lg:grid-cols-2">
-        <ExamEligibilityCard course={courseDetail} locale={locale} />
+      <div className="dashboard-cards grid min-w-0 grid-cols-1 items-stretch gap-x-5 gap-y-7 lg:grid-cols-2">
         <LessonsToReview course={courseDetail} locale={locale} />
+        <ExamEligibilityCard
+          course={{
+            averageTestScore: courseDetail.averageTestScore,
+            passingScore: courseDetail.passingScore,
+            isFinalExamAvailable: courseDetail.isFinalExamAvailable,
+          }}
+          locale={locale}
+        />
+        <LearningProgressCard course={courseDetail} locale={locale} />
+        <StudyPlanCard />
       </div>
-      <UpcomingStudyEvents events={createStudyEvents(new Date())} />
     </CabinetPageLayout>
   );
 }

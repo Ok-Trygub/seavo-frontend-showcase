@@ -6,7 +6,9 @@ export default function ResetPasswordPage() {
     <main className="page-glow flex min-h-dvh w-full items-center justify-center bg-background px-6">
       <div className="glass-card w-full max-w-100 rounded-2xl border glass-edge p-7">
         <div className="flex items-center gap-3">
-          <IconBadge icon={LuAnchor} className="size-4.5" />
+          <IconBadge variant="gradient">
+            <LuAnchor className="size-4.5" />
+          </IconBadge>
           <span className="font-heading text-lg font-medium tracking-[0.04em] text-foreground">
             SEAVO
           </span>

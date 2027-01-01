@@ -1,5 +1,5 @@
 'use client';
-import { FC } from 'react';
+import { type FC } from 'react';
 import { LuKeyRound, LuMail } from 'react-icons/lu';
 import ModalDialog from '@/components/ModalDialog/ModalDialog';
 import PrimaryButton from '@/components/PrimaryButton/PrimaryButton';
@@ -36,9 +36,7 @@ const ForgotPasswordModal: FC<ForgotPasswordModalProps> = ({ email, onClose, rea
         />
       </div>
     </div>
-    <PrimaryButton tone="brand" className={authButtonClasses}>
-      Надіслати посилання
-    </PrimaryButton>
+    <PrimaryButton className={authButtonClasses}>Надіслати посилання</PrimaryButton>
     <button
       type="button"
       onClick={onClose}

@@ -3,17 +3,22 @@ export type LessonHighlightVariant = 'tip' | 'trap' | 'key';
 export type ConceptCardIcon = 'filter' | 'box' | 'droplets';
 export type GlossaryRow = {
   term: string;
-  def: string;
+  definition: string;
 };
 export type ConceptCard = {
   icon: ConceptCardIcon;
   title: string;
   text: string;
 };
+export type SelfCheckQuestion = {
+  question: string;
+  answer: string;
+};
+export type DiagramAnimation = 'interactive' | 'automatic';
 export type LessonContentBlock =
   | {
       type: 'heading';
-      num: string;
+      sectionNumber: string;
       text: string;
     }
   | {
@@ -28,7 +33,7 @@ export type LessonContentBlock =
       type: 'figure';
       svg: ReactElement;
       caption: string;
-      hoverAnimated?: boolean;
+      animation?: DiagramAnimation;
     }
   | {
       type: 'callout';
@@ -47,7 +52,7 @@ export type LessonContentBlock =
   | {
       type: 'recap';
       title: string;
-      items: string[];
+      items: SelfCheckQuestion[];
     };
 export type LessonContent = {
   eyebrow: string;

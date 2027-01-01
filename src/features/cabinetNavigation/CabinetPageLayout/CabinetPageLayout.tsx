@@ -1,4 +1,4 @@
-import { FC, ReactNode } from 'react';
+import { type FC, type ReactNode } from 'react';
 import { myCourses } from '@/mockData/dashboard';
 import CabinetSidebar from '@/features/cabinetNavigation/CabinetSidebar/CabinetSidebar';
 interface CabinetPageLayoutProps {
@@ -7,7 +7,9 @@ interface CabinetPageLayoutProps {
 }
 const CabinetPageLayout: FC<CabinetPageLayoutProps> = ({ title, children }) => (
   <div className="flex w-full max-w-320 flex-col gap-9">
-    {title && <h1 className="pl-25 font-heading text-2xl font-medium text-foreground">{title}</h1>}
+    {title && (
+      <h1 className="font-heading text-2xl font-medium text-foreground sm:pl-25">{title}</h1>
+    )}
 
     <div className="flex flex-1 gap-5">
       <CabinetSidebar courses={myCourses} />

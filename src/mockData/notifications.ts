@@ -17,8 +17,8 @@ export const notifications: AppNotification[] = [
     kind: 'update',
     title: localized('Мова порту · 90%', 'The language of ports · 90%'),
     body: localized(
-      'Ви завершили перший блок. Уже доступні чотири уроки про рух судна.',
-      'First block complete. Four lessons on ship motion are now available.',
+      'Ви завершили перший блок. Далі — два уроки про рух судна.',
+      'First block complete. Next up are two lessons on ship motion.',
     ),
     date: localized('Учора', 'Yesterday'),
     isRead: true,
