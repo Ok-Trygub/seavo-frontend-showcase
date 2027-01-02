@@ -1,18 +1,19 @@
 'use client';
-import { type FC, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { type FC, useState } from 'react';
 import { LuLogOut, LuSettings } from 'react-icons/lu';
-import { useLocale } from '@/providers/locale-provider';
+
 import { useCloseOnOutsideClickOrEscape } from '@/hooks/useCloseOnOutsideClickOrEscape/useCloseOnOutsideClickOrEscape';
 import type { StudentProfile } from '@/mockData/types/course';
+import { useLocale } from '@/providers/locale-provider';
 interface UserMenuProps {
   student: StudentProfile;
 }
 const UserMenu: FC<UserMenuProps> = ({ student }) => {
+  const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const { locale, translate } = useLocale();
   const router = useRouter();
-  const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const closeUserMenu = () => setIsUserMenuOpen(false);
   const handleLogout = () => {
     closeUserMenu();

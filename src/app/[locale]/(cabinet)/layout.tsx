@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react';
-import LearningSessionProvider from '@/providers/learning-session-provider';
+
 import CabinetHeader from '@/features/cabinetNavigation/CabinetHeader/CabinetHeader';
+import LearningSessionProvider from '@/providers/learning-session-provider';
 interface CabinetLayoutProps {
   children: ReactNode;
 }
-export default function CabinetLayout({ children }: CabinetLayoutProps) {
+function CabinetLayout({ children }: CabinetLayoutProps) {
   return (
     <LearningSessionProvider>
       <CabinetHeader />
@@ -14,3 +15,4 @@ export default function CabinetLayout({ children }: CabinetLayoutProps) {
     </LearningSessionProvider>
   );
 }
+export default CabinetLayout;

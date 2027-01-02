@@ -1,11 +1,11 @@
 import { redirect } from 'next/navigation';
-export default async function LocaleRootPage({
-  params,
-}: {
+type LocaleRootPageProps = {
   params: Promise<{
     locale: string;
   }>;
-}) {
+};
+async function LocaleRootPage({ params }: LocaleRootPageProps) {
   const { locale } = await params;
   redirect(`/${locale}/main`);
 }
+export default LocaleRootPage;

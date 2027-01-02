@@ -1,4 +1,5 @@
 import type { FC, FormEvent } from 'react';
+
 import PrimaryButton from '@/components/PrimaryButton/PrimaryButton';
 import TextInput from '@/components/TextInput/TextInput';
 import type { StudyPlan } from '@/mockData/learningSession';
@@ -9,7 +10,7 @@ interface StudyPlanFormProps {
 }
 const StudyPlanForm: FC<StudyPlanFormProps> = ({ plan, onSave }) => {
   const { translate } = useLocale();
-  function submitStudyPlan(event: FormEvent<HTMLFormElement>) {
+  function handleStudyPlanSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const fields = new FormData(event.currentTarget);
     onSave({
@@ -20,7 +21,7 @@ const StudyPlanForm: FC<StudyPlanFormProps> = ({ plan, onSave }) => {
   }
   return (
     <form
-      onSubmit={submitStudyPlan}
+      onSubmit={handleStudyPlanSubmit}
       className="mt-5 grid min-w-0 grid-cols-1 gap-4 text-[11px] text-muted-foreground"
     >
       <label>

@@ -1,6 +1,7 @@
 import { type FC, type ReactNode } from 'react';
-import { myCourses } from '@/mockData/dashboard';
+
 import CabinetSidebar from '@/features/cabinetNavigation/CabinetSidebar/CabinetSidebar';
+import { myCourses } from '@/mockData/dashboard';
 interface CabinetPageLayoutProps {
   title?: string;
   children: ReactNode;

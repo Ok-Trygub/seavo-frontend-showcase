@@ -1,24 +1,22 @@
 'use client';
-import { useState, type FC } from 'react';
+import { type FC, useState } from 'react';
 import { LuCalendarDays, LuClock, LuMessagesSquare, LuSettings2 } from 'react-icons/lu';
+
 import ModalDialog from '@/components/ModalDialog/ModalDialog';
+import SecondaryButton from '@/components/SecondaryButton/SecondaryButton';
+import {
+  formatStudyPlanDate,
+  formatWeeklyDuration,
+} from '@/features/studentDashboard/helpers/formatStudyPlan';
 import StudyPlanForm from '@/features/studentDashboard/StudyPlanCard/StudyPlanForm/StudyPlanForm';
 import { useLearningSession } from '@/providers/learning-session-provider';
-import SecondaryButton from '@/components/SecondaryButton/SecondaryButton';
 import { useLocale } from '@/providers/locale-provider';
 const StudyPlanCard: FC = () => {
+  const [isEditing, setIsEditing] = useState(false);
   const { locale, translate } = useLocale();
   const { plan, setPlan } = useLearningSession();
-  const [isEditing, setIsEditing] = useState(false);
   const totalMinutes = plan.minutesPerDay * plan.daysPerWeek;
-  const hours = Math.floor(totalMinutes / 60);
-  const minutes = totalMinutes % 60;
-  const weeklyStudyDuration = [
-    hours ? translate('studyPlan.hours', { count: hours }) : '',
-    minutes ? translate('studyPlan.minutes', { count: minutes }) : '',
-  ]
-    .filter(Boolean)
-    .join(' ');
+  const weeklyStudyDuration = formatWeeklyDuration(totalMinutes, locale);
   const studyPlanDetails = [
     {
       label: 'studyPlan.daily',
@@ -34,12 +32,7 @@ const StudyPlanCard: FC = () => {
       label: 'studyPlan.target',
       icon: LuMessagesSquare,
       value: plan.targetDate
-        ? new Intl.DateTimeFormat(locale, {
-            day: '2-digit',
-            month: '2-digit',
-            year: 'numeric',
-            timeZone: 'UTC',
-          }).format(new Date(plan.targetDate))
+        ? formatStudyPlanDate(plan.targetDate, locale)
         : translate('studyPlan.unspecified'),
     },
   ] as const;

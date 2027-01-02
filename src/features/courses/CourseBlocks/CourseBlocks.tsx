@@ -1,10 +1,11 @@
 'use client';
 import type { FC } from 'react';
-import { useSelectedCourseBlock } from '@/hooks/useSelectedCourseBlock/useSelectedCourseBlock';
-import type { CourseBlock } from '@/mockData/types/course';
-import CourseBlockSelector from '@/features/learning/CourseBlockSelector/CourseBlockSelector';
+
 import LessonListHeader from '@/features/courses/CourseBlocks/LessonListHeader/LessonListHeader';
 import LessonRow from '@/features/courses/CourseBlocks/LessonRow/LessonRow';
+import CourseBlockSelector from '@/features/learning/CourseBlockSelector/CourseBlockSelector';
+import { useSelectedCourseBlock } from '@/hooks/useSelectedCourseBlock/useSelectedCourseBlock';
+import type { CourseBlock } from '@/mockData/types/course';
 type CourseBlocksProps = {
   courseId: string;
   blocks: CourseBlock[];

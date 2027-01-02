@@ -1,9 +1,10 @@
-import { type FC } from 'react';
-import ArchiveStar from '@/components/ArchiveStar/ArchiveStar';
 import Link from 'next/link';
-import { useLocale } from '@/providers/locale-provider';
-import type { Lesson } from '@/mockData/types/course';
+import { type FC } from 'react';
+
+import ArchiveStar from '@/components/ArchiveStar/ArchiveStar';
 import LessonRowContent from '@/features/courses/CourseBlocks/LessonRow/LessonRowContent/LessonRowContent';
+import type { Lesson } from '@/mockData/types/course';
+import { useLocale } from '@/providers/locale-provider';
 type LessonRowProps = {
   courseId: string;
   lesson: Lesson;

@@ -1,11 +1,12 @@
-import { platformFeatures } from '@/mockData/platformFeatures';
-import { isPassingScore } from '@/mockData/courseRules';
 import type { FC } from 'react';
-import ButtonLink from '@/components/ButtonLink/ButtonLink';
 import { LuClipboardCheck } from 'react-icons/lu';
+
+import ButtonLink from '@/components/ButtonLink/ButtonLink';
 import ProgressRing from '@/components/ProgressRing/ProgressRing';
 import type { Locale } from '@/locales/config';
 import { translate } from '@/locales/translate';
+import { isPassingScore } from '@/mockData/courseRules';
+import { platformFeatures } from '@/mockData/platformFeatures';
 import type { CourseWithExamAccess } from '@/mockData/types/course';
 interface ExamEligibilityCardProps {
   course: Pick<CourseWithExamAccess, 'averageTestScore' | 'passingScore' | 'isFinalExamAvailable'>;

@@ -1,15 +1,16 @@
 import { type FC } from 'react';
-import { LuBox, LuDroplets, LuFilter } from 'react-icons/lu';
 import type { IconType } from 'react-icons';
-import type { ConceptCardIcon, ConceptCard } from '@/mockData/types/lessonContent';
+import { LuBox, LuDroplets, LuFilter } from 'react-icons/lu';
+
+import type { ConceptCard, ConceptCardIcon } from '@/mockData/types/lessonContent';
+interface LessonConceptCardsProps {
+  conceptCards: ConceptCard[];
+}
 const iconsByConcept: Record<ConceptCardIcon, IconType> = {
   filter: LuFilter,
   box: LuBox,
   droplets: LuDroplets,
 };
-interface LessonConceptCardsProps {
-  conceptCards: ConceptCard[];
-}
 const LessonConceptCards: FC<LessonConceptCardsProps> = ({ conceptCards }) => (
   <div className="grid gap-3 sm:grid-cols-3">
     {conceptCards.map((conceptCard) => {

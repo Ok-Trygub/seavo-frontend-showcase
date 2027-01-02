@@ -1,8 +1,9 @@
 'use client';
 import { type FC } from 'react';
 import { LuMoon, LuSun } from 'react-icons/lu';
-import { useTheme } from '@/providers/theme-provider';
+
 import { useLocale } from '@/providers/locale-provider';
+import { useTheme } from '@/providers/theme-provider';
 const ThemeToggle: FC = () => {
   const { theme, toggleTheme } = useTheme();
   const { translate } = useLocale();

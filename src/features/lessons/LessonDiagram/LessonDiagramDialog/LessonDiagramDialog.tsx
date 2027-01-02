@@ -1,6 +1,7 @@
 'use client';
 import { type FC, type ReactNode, useEffect, useRef } from 'react';
 import { LuX } from 'react-icons/lu';
+
 import { useLocale } from '@/providers/locale-provider';
 interface LessonDiagramDialogProps {
   children: ReactNode;

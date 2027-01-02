@@ -1,10 +1,11 @@
-import type { FC } from 'react';
-import { isPassingScore } from '@/mockData/courseRules';
 import Link from 'next/link';
+import type { FC } from 'react';
 import { LuChevronRight, LuTarget } from 'react-icons/lu';
+
 import TestScoreBadge from '@/components/TestScoreBadge/TestScoreBadge';
 import type { Locale } from '@/locales/config';
 import { translate } from '@/locales/translate';
+import { isPassingScore } from '@/mockData/courseRules';
 import type { CourseWithExamAccess, Lesson } from '@/mockData/types/course';
 interface LessonsToReviewProps {
   course: CourseWithExamAccess;

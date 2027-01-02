@@ -1,21 +1,22 @@
 import Image from 'next/image';
-import { bannerImage } from '@/mockData/platform';
+
+import CabinetPageLayout from '@/features/cabinetNavigation/CabinetPageLayout/CabinetPageLayout';
+import ContinueCourseCard from '@/features/studentDashboard/ContinueCourseCard/ContinueCourseCard';
 import ExamEligibilityCard from '@/features/studentDashboard/ExamEligibilityCard/ExamEligibilityCard';
+import LearningProgressCard from '@/features/studentDashboard/LearningProgressCard/LearningProgressCard';
 import LessonsToReview from '@/features/studentDashboard/LessonsToReview/LessonsToReview';
+import StudyPlanCard from '@/features/studentDashboard/StudyPlanCard/StudyPlanCard';
 import type { Locale } from '@/locales/config';
 import { translate } from '@/locales/translate';
 import { courseDetail } from '@/mockData/courseDetail';
 import { student } from '@/mockData/dashboard';
-import CabinetPageLayout from '@/features/cabinetNavigation/CabinetPageLayout/CabinetPageLayout';
-import LearningProgressCard from '@/features/studentDashboard/LearningProgressCard/LearningProgressCard';
-import StudyPlanCard from '@/features/studentDashboard/StudyPlanCard/StudyPlanCard';
-import ContinueCourseCard from '@/features/studentDashboard/ContinueCourseCard/ContinueCourseCard';
+import { bannerImage } from '@/mockData/platform';
 interface HomePageProps {
   params: Promise<{
     locale: Locale;
   }>;
 }
-export default async function HomePage({ params }: HomePageProps) {
+async function HomePage({ params }: HomePageProps) {
   const { locale } = await params;
   return (
     <CabinetPageLayout
@@ -62,3 +63,4 @@ export default async function HomePage({ params }: HomePageProps) {
     </CabinetPageLayout>
   );
 }
+export default HomePage;

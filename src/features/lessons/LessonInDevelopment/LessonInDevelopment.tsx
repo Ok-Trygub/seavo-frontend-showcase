@@ -1,7 +1,8 @@
 'use client';
 import { type FC } from 'react';
-import { useLocale } from '@/providers/locale-provider';
+
 import type { LocalizedText } from '@/mockData/types/course';
+import { useLocale } from '@/providers/locale-provider';
 type LessonInDevelopmentProps = {
   blockTitle: LocalizedText;
   lessonTitle: LocalizedText;

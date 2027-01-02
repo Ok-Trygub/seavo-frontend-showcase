@@ -1,15 +1,16 @@
-import type { BlockProgressMode } from '@/features/learning/CourseBlockSelector/CourseBlockSelector.types';
-import IconBadge from '@/components/IconBadge/IconBadge';
-import { isPassingScore } from '@/mockData/courseRules';
 import { type FC, useEffect, useRef } from 'react';
-import type { CourseBlock } from '@/mockData/types/course';
-import { useLocale } from '@/providers/locale-provider';
+
+import IconBadge from '@/components/IconBadge/IconBadge';
 import BlockStatusIndicator from '@/features/learning/CourseBlockSelector/CourseBlockCard/BlockStatusIndicator/BlockStatusIndicator';
 import {
-  courseBlockIcons,
   blockCardBaseClasses,
   blockCardSelectionClasses,
+  courseBlockIcons,
 } from '@/features/learning/CourseBlockSelector/CourseBlockCard/CourseBlockCard.styles';
+import type { BlockProgressMode } from '@/features/learning/CourseBlockSelector/CourseBlockSelector.types';
+import { isPassingScore } from '@/mockData/courseRules';
+import type { CourseBlock } from '@/mockData/types/course';
+import { useLocale } from '@/providers/locale-provider';
 type CourseBlockCardProps = {
   block: CourseBlock;
   isSelected: boolean;
@@ -18,6 +19,7 @@ type CourseBlockCardProps = {
 };
 const CourseBlockCard: FC<CourseBlockCardProps> = ({ block, isSelected, onSelect, mode }) => {
   const { translate, localize } = useLocale();
+  const buttonRef = useRef<HTMLButtonElement>(null);
   const isTestMode = mode.variant === 'tests';
   const isCompleted = isTestMode
     ? isPassingScore(block.testScore, mode.passingScore)
@@ -25,7 +27,6 @@ const CourseBlockCard: FC<CourseBlockCardProps> = ({ block, isSelected, onSelect
   const completedCount = isTestMode
     ? block.lessons.filter((lesson) => lesson.testScore !== undefined).length
     : block.lessonsDone;
-  const buttonRef = useRef<HTMLButtonElement>(null);
   const { icon: BlockIcon, color, tone, size = 28 } = courseBlockIcons[block.icon ?? 'book'];
   const title = localize(block.title);
   useEffect(() => {

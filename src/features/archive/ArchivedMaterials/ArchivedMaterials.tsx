@@ -1,14 +1,15 @@
 'use client';
-import { platformFeatures } from '@/mockData/platformFeatures';
-import SectionSwitcher from '@/components/SectionSwitcher/SectionSwitcher';
-import LessonNumberBadge from '@/features/learning/LessonNumberBadge/LessonNumberBadge';
 import Link from 'next/link';
 import { type FC, useState } from 'react';
 import { LuBookOpen, LuCirclePlay, LuVideo } from 'react-icons/lu';
+
 import ArchiveStar from '@/components/ArchiveStar/ArchiveStar';
+import SectionSwitcher from '@/components/SectionSwitcher/SectionSwitcher';
+import LessonNumberBadge from '@/features/learning/LessonNumberBadge/LessonNumberBadge';
 import { useArchivedMaterials } from '@/hooks/useMaterialArchive/useMaterialArchive';
 import { courseDetail } from '@/mockData/courseDetail';
 import { videoDurations } from '@/mockData/learningSession';
+import { platformFeatures } from '@/mockData/platformFeatures';
 import { useLocale } from '@/providers/locale-provider';
 const archiveTabs = [
   { type: 'lesson', label: 'archive.lessons', icon: LuBookOpen },
@@ -19,8 +20,8 @@ const lessons = courseDetail.blocks
   .filter((lesson) => lesson.status !== 'locked');
 const videoLessons = lessons.filter((lesson) => videoDurations.has(lesson.id));
 const ArchivedMaterials: FC = () => {
-  const { locale, translate, localize } = useLocale();
   const [selectedTab, setSelectedTab] = useState<(typeof archiveTabs)[number]>(archiveTabs[0]);
+  const { locale, translate, localize } = useLocale();
   const materialType = selectedTab.type;
   const isVideoTabSelected = materialType === 'video';
   const savedMaterials = useArchivedMaterials(

@@ -1,4 +1,5 @@
 import type { FC } from 'react';
+
 import type { CourseBlock } from '@/mockData/types/course';
 import { useLocale } from '@/providers/locale-provider';
 interface BlockListHeadingProps {

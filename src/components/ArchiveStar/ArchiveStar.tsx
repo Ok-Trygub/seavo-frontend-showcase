@@ -1,10 +1,11 @@
 'use client';
 import type { FC } from 'react';
 import { LuStar } from 'react-icons/lu';
+
 import Tooltip from '@/components/Tooltip/Tooltip';
 import {
-  useMaterialArchive,
   type MaterialType,
+  useMaterialArchive,
 } from '@/hooks/useMaterialArchive/useMaterialArchive';
 import { useLocale } from '@/providers/locale-provider';
 interface ArchiveStarProps {

@@ -1,5 +1,5 @@
-import type { AppNotification } from '@/mockData/types/notification';
 import { currentLesson, localized } from '@/mockData/courseDetail';
+import type { AppNotification } from '@/mockData/types/notification';
 export const notifications: AppNotification[] = [
   {
     id: 'resume',

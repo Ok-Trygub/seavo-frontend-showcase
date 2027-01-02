@@ -1,20 +1,21 @@
 'use client';
 import { type FC, type ReactNode, useRef, useState } from 'react';
 import { LuMaximize2, LuMousePointerClick } from 'react-icons/lu';
+
 import SecondaryButton from '@/components/SecondaryButton/SecondaryButton';
 import Tooltip from '@/components/Tooltip/Tooltip';
+import LessonDiagramDialog from '@/features/lessons/LessonDiagram/LessonDiagramDialog/LessonDiagramDialog';
 import type { DiagramAnimation } from '@/mockData/types/lessonContent';
 import { useLocale } from '@/providers/locale-provider';
-import LessonDiagramDialog from '@/features/lessons/LessonDiagram/LessonDiagramDialog/LessonDiagramDialog';
 type LessonDiagramProps = {
   children: ReactNode;
   caption: ReactNode;
   animation?: DiagramAnimation;
 };
 const LessonDiagram: FC<LessonDiagramProps> = ({ children, caption, animation }) => {
+  const [previewHeight, setPreviewHeight] = useState<number | null>(null);
   const { translate } = useLocale();
   const previewRef = useRef<HTMLDivElement>(null);
-  const [previewHeight, setPreviewHeight] = useState<number | null>(null);
   const animationHint = translate('lesson.animationHint');
   return (
     <figure className="mx-auto grid grid-cols-[minmax(0,1fr)_auto] items-start w-full max-w-[620px] min-w-0 rounded-2xl border border-(--tile-glass-border) bg-(--tile-glass-background) bg-(image:--tile-glass-surface) p-[7px] shadow-(--tile-glass-shadow)">

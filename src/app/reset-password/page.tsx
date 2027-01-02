@@ -1,7 +1,8 @@
 import { LuAnchor } from 'react-icons/lu';
+
 import IconBadge from '@/components/IconBadge/IconBadge';
 import ResetPasswordForm from '@/features/authentication/ResetPasswordForm/ResetPasswordForm';
-export default function ResetPasswordPage() {
+function ResetPasswordPage() {
   return (
     <main className="page-glow flex min-h-dvh w-full items-center justify-center bg-background px-6">
       <div className="glass-card w-full max-w-100 rounded-2xl border glass-edge p-7">
@@ -26,3 +27,4 @@ export default function ResetPasswordPage() {
     </main>
   );
 }
+export default ResetPasswordPage;

@@ -1,6 +1,6 @@
+import { courseDetail, localized } from '@/mockData/courseDetail';
 import { guestAccount } from '@/mockData/platform';
 import type { Course, StudentProfile } from '@/mockData/types/course';
-import { courseDetail, localized } from '@/mockData/courseDetail';
 export const student: StudentProfile = {
   greetingName: localized('Маріє', 'Maria'),
   shortName: localized('Марія К.', 'Maria K.'),
@@ -8,7 +8,7 @@ export const student: StudentProfile = {
   role: localized('Курсантка', 'Cadet'),
   email: guestAccount.email,
 };
-export const courses: Course[] = [
+export const myCourses: Course[] = [
   {
     id: courseDetail.id,
     title: courseDetail.title,
@@ -19,4 +19,3 @@ export const courses: Course[] = [
     gradient: 'brand',
   },
 ];
-export const myCourses = courses;

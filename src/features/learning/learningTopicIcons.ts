@@ -1,4 +1,3 @@
-import type { LearningTopic } from '@/mockData/learningTopics';
 import type { IconType } from 'react-icons';
 import {
   PiBoatDuotone,
@@ -6,6 +5,8 @@ import {
   PiCraneTowerDuotone,
   PiUsersThreeDuotone,
 } from 'react-icons/pi';
+
+import type { LearningTopic } from '@/mockData/learningTopics';
 export const learningTopicIcons = {
   cargo: { icon: PiCraneTowerDuotone, color: 'text-warning', tone: 'amber' },
   stability: { icon: PiBoatDuotone, color: 'text-success', tone: 'green' },

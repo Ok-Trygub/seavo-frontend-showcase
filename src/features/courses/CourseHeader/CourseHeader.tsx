@@ -1,11 +1,12 @@
 'use client';
-import { platformFeatures } from '@/mockData/platformFeatures';
-import { isPassingScore } from '@/mockData/courseRules';
 import type { FC } from 'react';
 import { LuLock } from 'react-icons/lu';
-import ProgressRing from '@/components/ProgressRing/ProgressRing';
+
 import PrimaryButton from '@/components/PrimaryButton/PrimaryButton';
+import ProgressRing from '@/components/ProgressRing/ProgressRing';
 import Tooltip from '@/components/Tooltip/Tooltip';
+import { isPassingScore } from '@/mockData/courseRules';
+import { platformFeatures } from '@/mockData/platformFeatures';
 import type { CourseWithExamAccess } from '@/mockData/types/course';
 import { useLocale } from '@/providers/locale-provider';
 type CourseHeaderProps = {

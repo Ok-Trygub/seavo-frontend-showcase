@@ -1,5 +1,6 @@
-import { ringSizes, ringColors } from '@/components/ProgressRing/ProgressRing.styles';
 import type { FC, ReactNode } from 'react';
+
+import { ringColors, ringSizes } from '@/components/ProgressRing/ProgressRing.styles';
 interface ProgressRingProps {
   value: number;
   label?: string;

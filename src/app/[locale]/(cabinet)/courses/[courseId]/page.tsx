@@ -1,10 +1,11 @@
+import { notFound } from 'next/navigation';
+
+import CabinetPageLayout from '@/features/cabinetNavigation/CabinetPageLayout/CabinetPageLayout';
+import CourseBlocks from '@/features/courses/CourseBlocks/CourseBlocks';
+import CourseHeader from '@/features/courses/CourseHeader/CourseHeader';
 import type { Locale } from '@/locales/config';
 import { translate } from '@/locales/translate';
-import { notFound } from 'next/navigation';
-import { courseDetail, isCourseAvailable, defaultSelectedBlockId } from '@/mockData/courseDetail';
-import CabinetPageLayout from '@/features/cabinetNavigation/CabinetPageLayout/CabinetPageLayout';
-import CourseHeader from '@/features/courses/CourseHeader/CourseHeader';
-import CourseBlocks from '@/features/courses/CourseBlocks/CourseBlocks';
+import { courseDetail, defaultSelectedBlockId, isCourseAvailable } from '@/mockData/courseDetail';
 interface CoursePageProps {
   params: Promise<{
     locale: Locale;
@@ -14,7 +15,7 @@ interface CoursePageProps {
     block?: string;
   }>;
 }
-export default async function CoursePage({ params, searchParams }: CoursePageProps) {
+async function CoursePage({ params, searchParams }: CoursePageProps) {
   const { locale, courseId } = await params;
   if (!isCourseAvailable(courseId)) notFound();
   const { block: requestedBlockId } = await searchParams;
@@ -39,3 +40,4 @@ export default async function CoursePage({ params, searchParams }: CoursePagePro
     </CabinetPageLayout>
   );
 }
+export default CoursePage;

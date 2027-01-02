@@ -1,11 +1,12 @@
-import IconBadge from '@/components/IconBadge/IconBadge';
 import type { FC, Ref } from 'react';
 import type { IconType } from 'react-icons';
-import type { ReferenceEntry } from '@/mockData/maritimeReference';
-import { useLocale } from '@/providers/locale-provider';
+
 import ButtonLink from '@/components/ButtonLink/ButtonLink';
+import IconBadge from '@/components/IconBadge/IconBadge';
 import SecondaryButton from '@/components/SecondaryButton/SecondaryButton';
 import Tooltip from '@/components/Tooltip/Tooltip';
+import type { ReferenceEntry } from '@/mockData/maritimeReference';
+import { useLocale } from '@/providers/locale-provider';
 interface ReferenceDetailsCardProps {
   courseId: string;
   entry: ReferenceEntry;

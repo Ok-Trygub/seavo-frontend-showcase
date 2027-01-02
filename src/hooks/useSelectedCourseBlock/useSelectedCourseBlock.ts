@@ -1,4 +1,5 @@
 import { useRouter } from 'next/navigation';
+
 import type { CourseBlock } from '@/mockData/types/course';
 export function useSelectedCourseBlock(blocks: CourseBlock[], requestedBlockId?: string) {
   const router = useRouter();

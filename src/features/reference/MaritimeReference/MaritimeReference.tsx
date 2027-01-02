@@ -1,11 +1,16 @@
 'use client';
 import { type FC, useRef, useState } from 'react';
-import SectionSwitcher from '@/components/SectionSwitcher/SectionSwitcher';
 import { LuBookOpen, LuSearch, LuSigma, LuX } from 'react-icons/lu';
-import ReferenceQuickAccess from '@/features/reference/MaritimeReference/ReferenceQuickAccess/ReferenceQuickAccess';
+
+import SectionSwitcher from '@/components/SectionSwitcher/SectionSwitcher';
+import { normalizeReferenceSearch } from '@/features/reference/helpers/normalizeReferenceSearch';
 import ReferenceDetailsCard from '@/features/reference/MaritimeReference/ReferenceDetailsCard/ReferenceDetailsCard';
-import { maritimeTerms, maritimeFormulas, type ReferenceEntry } from '@/mockData/maritimeReference';
+import ReferenceQuickAccess from '@/features/reference/MaritimeReference/ReferenceQuickAccess/ReferenceQuickAccess';
+import { maritimeFormulas, maritimeTerms, type ReferenceEntry } from '@/mockData/maritimeReference';
 import { useLocale } from '@/providers/locale-provider';
+interface MaritimeReferenceProps {
+  courseId: string;
+}
 const sections = [
   {
     label: 'reference.dictionary',
@@ -20,18 +25,12 @@ const sections = [
     search: 'reference.searchFormula',
   },
 ] as const;
-function normalizeReferenceSearch(value: string) {
-  return value.toLowerCase().replaceAll('−', '-').replaceAll('×', '*').replace(/\s+/g, '');
-}
-interface MaritimeReferenceProps {
-  courseId: string;
-}
 const MaritimeReference: FC<MaritimeReferenceProps> = ({ courseId }) => {
-  const { locale, translate, localize } = useLocale();
   const [section, setSection] = useState<(typeof sections)[number]>(sections[0]);
-  const detailsRef = useRef<HTMLElement>(null);
   const [query, setQuery] = useState('');
   const [selectedSymbol, setSelectedSymbol] = useState('');
+  const { locale, translate, localize } = useLocale();
+  const detailsRef = useRef<HTMLElement>(null);
   const search = normalizeReferenceSearch(query);
   const matchingEntries = section.entries.filter((entry) =>
     [entry.symbol, entry.name.uk, entry.name.en].some((value) =>

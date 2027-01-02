@@ -1,10 +1,11 @@
-import type { FC } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import type { FC } from 'react';
 import type { IconType } from 'react-icons';
+
+import { getNavigationItemClasses } from '@/features/cabinetNavigation/CabinetSidebar/CabinetSidebar.styles';
 import type { TranslationKey } from '@/locales/index';
 import { useLocale } from '@/providers/locale-provider';
-import { getNavigationItemClasses } from '@/features/cabinetNavigation/CabinetSidebar/CabinetSidebar.styles';
 export type NavigationItem = {
   path: string;
   icon: IconType;

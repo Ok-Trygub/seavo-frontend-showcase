@@ -1,7 +1,7 @@
 import type { Locale } from '@/locales/config';
 export type LocalizedText = Record<Locale, string>;
-export type CourseIcon = 'ship' | 'engine' | 'lifebuoy';
-export type GradientVariant = 'brand' | 'teal';
+type CourseIcon = 'ship' | 'engine' | 'lifebuoy';
+type GradientVariant = 'brand' | 'teal';
 export interface Course {
   id: string;
   title: LocalizedText;
@@ -27,7 +27,7 @@ export interface Lesson {
   status: LessonStatus;
   testScore?: number;
 }
-export type CourseBlockStatus = 'completed' | 'current' | 'open' | 'locked';
+type CourseBlockStatus = 'completed' | 'current' | 'open' | 'locked';
 export type CourseBlockIcon =
   'ship' | 'crane' | 'hold' | 'water' | 'tools' | 'lifebuoy' | 'compass' | 'clipboard' | 'book';
 export interface CourseBlock {

@@ -1,13 +1,14 @@
 'use client';
 import { type InputHTMLAttributes, useId, useState } from 'react';
 import {
-  Controller,
   type Control,
+  Controller,
   type ControllerProps,
   type FieldValues,
   type Path,
 } from 'react-hook-form';
 import { LuEye, LuEyeOff } from 'react-icons/lu';
+
 import TextInput from '@/components/TextInput/TextInput';
 interface PasswordInputFieldProps<
   T extends FieldValues,
@@ -25,8 +26,8 @@ const PasswordInputField = <T extends FieldValues>({
   'aria-describedby': descriptionIds,
   ...inputProps
 }: PasswordInputFieldProps<T>) => {
-  const errorMessageId = useId();
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+  const errorMessageId = useId();
   return (
     <Controller
       name={name}

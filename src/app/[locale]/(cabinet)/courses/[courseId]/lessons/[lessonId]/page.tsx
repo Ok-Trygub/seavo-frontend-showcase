@@ -1,17 +1,18 @@
-import { platformFeatures } from '@/mockData/platformFeatures';
 import { notFound } from 'next/navigation';
+
+import CabinetPageLayout from '@/features/cabinetNavigation/CabinetPageLayout/CabinetPageLayout';
+import LessonArticle from '@/features/lessons/LessonArticle/LessonArticle';
+import LessonInDevelopment from '@/features/lessons/LessonInDevelopment/LessonInDevelopment';
+import LessonLayout from '@/features/lessons/LessonLayout/LessonLayout';
 import type { Locale } from '@/locales/config';
 import {
   courseDetail,
-  formatBlockTitleWithNumber,
   findLessonWithBlock,
+  formatBlockTitleWithNumber,
   isCourseAvailable,
 } from '@/mockData/courseDetail';
 import { getLessonContent } from '@/mockData/lessons/index';
-import CabinetPageLayout from '@/features/cabinetNavigation/CabinetPageLayout/CabinetPageLayout';
-import LessonLayout from '@/features/lessons/LessonLayout/LessonLayout';
-import LessonArticle from '@/features/lessons/LessonArticle/LessonArticle';
-import LessonInDevelopment from '@/features/lessons/LessonInDevelopment/LessonInDevelopment';
+import { platformFeatures } from '@/mockData/platformFeatures';
 interface LessonPageProps {
   params: Promise<{
     locale: Locale;
@@ -19,7 +20,7 @@ interface LessonPageProps {
     lessonId: string;
   }>;
 }
-export default async function LessonPage({ params }: LessonPageProps) {
+async function LessonPage({ params }: LessonPageProps) {
   const { locale, courseId, lessonId } = await params;
   const lessonWithBlock = findLessonWithBlock(lessonId);
   if (!isCourseAvailable(courseId) || !lessonWithBlock) {
@@ -47,3 +48,4 @@ export default async function LessonPage({ params }: LessonPageProps) {
     </CabinetPageLayout>
   );
 }
+export default LessonPage;

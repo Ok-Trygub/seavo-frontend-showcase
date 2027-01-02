@@ -1,9 +1,10 @@
 'use client';
 import type { FC } from 'react';
+
 import ButtonLink from '@/components/ButtonLink/ButtonLink';
 import ProgressRing from '@/components/ProgressRing/ProgressRing';
-import { useLocale } from '@/providers/locale-provider';
 import type { CourseWithExamAccess } from '@/mockData/types/course';
+import { useLocale } from '@/providers/locale-provider';
 interface ContinueCourseCardProps {
   course: Pick<CourseWithExamAccess, 'id' | 'title' | 'progress'>;
 }

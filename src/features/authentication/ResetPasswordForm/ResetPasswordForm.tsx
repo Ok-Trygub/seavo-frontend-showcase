@@ -1,11 +1,12 @@
 'use client';
+import { useRouter } from 'next/navigation';
 import { type FC } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
-import { useRouter } from 'next/navigation';
+
 import PasswordInputField from '@/components/PasswordInputField/PasswordInputField';
 import PrimaryButton from '@/components/PrimaryButton/PrimaryButton';
-import PasswordRequirements from '@/features/authentication/PasswordRequirements/PasswordRequirements';
 import { passwordRequirements } from '@/features/authentication/helpers/passwordRequirements';
+import PasswordRequirements from '@/features/authentication/PasswordRequirements/PasswordRequirements';
 type ResetPasswordFormValues = {
   password: string;
   confirmPassword: string;
@@ -19,7 +20,7 @@ const ResetPasswordForm: FC = () => {
   const password = useWatch({ control, name: 'password' });
   return (
     <form
-      onSubmit={handleSubmit(() => router.push('/'))}
+      onSubmit={(event) => void handleSubmit(() => router.push('/'))(event)}
       noValidate
       className="flex flex-col gap-1"
     >

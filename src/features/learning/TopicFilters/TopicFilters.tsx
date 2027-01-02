@@ -1,13 +1,14 @@
-import { learningTopics, type LearningTopicFilter } from '@/mockData/learningTopics';
 import type { FC } from 'react';
+
 import { learningTopicIcons } from '@/features/learning/learningTopicIcons';
+import { type LearningTopicFilter, learningTopics } from '@/mockData/learningTopics';
 import { useLocale } from '@/providers/locale-provider';
-const topics = ['all', ...learningTopics] as const;
 interface TopicFiltersProps {
   selectedTopic: LearningTopicFilter;
   onSelect: (topic: LearningTopicFilter) => void;
   allLabel: string;
 }
+const topics = ['all', ...learningTopics] as const;
 const TopicFilters: FC<TopicFiltersProps> = ({ selectedTopic, onSelect, allLabel }) => {
   const { translate } = useLocale();
   return (

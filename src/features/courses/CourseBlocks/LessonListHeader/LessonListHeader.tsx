@@ -1,11 +1,12 @@
-import { platformFeatures } from '@/mockData/platformFeatures';
-import BlockListHeading from '@/features/learning/BlockListHeading/BlockListHeading';
-import ButtonLink from '@/components/ButtonLink/ButtonLink';
 import type { FC } from 'react';
 import { LuLock } from 'react-icons/lu';
+
+import ButtonLink from '@/components/ButtonLink/ButtonLink';
 import PrimaryButton from '@/components/PrimaryButton/PrimaryButton';
 import Tooltip from '@/components/Tooltip/Tooltip';
+import BlockListHeading from '@/features/learning/BlockListHeading/BlockListHeading';
 import { canTakeBlockTest } from '@/mockData/courseRules';
+import { platformFeatures } from '@/mockData/platformFeatures';
 import type { CourseBlock } from '@/mockData/types/course';
 import { useLocale } from '@/providers/locale-provider';
 type LessonListHeaderProps = {

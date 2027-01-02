@@ -1,4 +1,5 @@
 import { type FC } from 'react';
+
 import FormattedLessonText from '@/features/lessons/FormattedLessonText/FormattedLessonText';
 interface LessonBulletListProps {
   bulletPoints: string[];

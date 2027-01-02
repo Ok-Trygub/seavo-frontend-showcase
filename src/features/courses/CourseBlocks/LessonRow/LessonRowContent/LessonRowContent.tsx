@@ -1,6 +1,7 @@
-import LessonNumberBadge from '@/features/learning/LessonNumberBadge/LessonNumberBadge';
 import type { FC } from 'react';
+
 import TestScoreBadge from '@/components/TestScoreBadge/TestScoreBadge';
+import LessonNumberBadge from '@/features/learning/LessonNumberBadge/LessonNumberBadge';
 import { isPassingScore } from '@/mockData/courseRules';
 import type { Lesson } from '@/mockData/types/course';
 import { useLocale } from '@/providers/locale-provider';

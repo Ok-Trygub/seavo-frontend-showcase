@@ -1,8 +1,9 @@
 import Image from 'next/image';
 import { LuAnchor } from 'react-icons/lu';
+
 import LoginForm from '@/features/authentication/LoginForm/LoginForm';
-import { loginImage, guestAccount } from '@/mockData/platform';
-export default function LoginPage() {
+import { guestAccount, loginImage } from '@/mockData/platform';
+function LoginPage() {
   return (
     <main className="page-glow relative isolate flex min-h-dvh w-full">
       <div
@@ -44,3 +45,4 @@ export default function LoginPage() {
     </main>
   );
 }
+export default LoginPage;

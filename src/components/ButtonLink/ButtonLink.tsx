@@ -1,11 +1,12 @@
-import type { ComponentPropsWithoutRef, FC } from 'react';
 import Link from 'next/link';
+import type { ComponentPropsWithoutRef, FC } from 'react';
+
 import {
   buttonBaseClasses,
+  type ButtonSize,
   buttonSizeClasses,
   buttonToneClasses,
   buttonVariantClasses,
-  type ButtonSize,
 } from '@/components/PrimaryButton/PrimaryButton.styles';
 import { secondaryButtonVariantClasses } from '@/components/SecondaryButton/SecondaryButton.styles';
 type ButtonLinkProps = ComponentPropsWithoutRef<typeof Link> & {

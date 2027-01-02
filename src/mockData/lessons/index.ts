@@ -1,8 +1,9 @@
-import * as diagrams from '@/mockData/lessons/diagrams';
 import type { ReactElement } from 'react';
+
 import type { Locale } from '@/locales/config';
-import type { LessonContent, LessonContentBlock } from '@/mockData/types/lessonContent';
 import { findLessonWithBlock } from '@/mockData/courseDetail';
+import * as diagrams from '@/mockData/lessons/diagrams';
+import type { LessonContent, LessonContentBlock } from '@/mockData/types/lessonContent';
 type DiagramName =
   | 'shipTonnageSvg'
   | 'hoggingAndSaggingSvg'

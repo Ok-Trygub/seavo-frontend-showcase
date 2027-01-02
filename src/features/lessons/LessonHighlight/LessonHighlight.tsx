@@ -1,5 +1,6 @@
 import { type FC, type ReactNode } from 'react';
 import { LuLightbulb, LuTriangleAlert } from 'react-icons/lu';
+
 import type { LessonHighlightVariant } from '@/mockData/types/lessonContent';
 import { useLocale } from '@/providers/locale-provider';
 type LessonHighlightProps = {

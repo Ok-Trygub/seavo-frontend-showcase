@@ -1,7 +1,8 @@
 import type { FC } from 'react';
 import { LuChevronDown, LuLayers } from 'react-icons/lu';
-import type { SelfCheckQuestion } from '@/mockData/types/lessonContent';
+
 import FormattedLessonText from '@/features/lessons/FormattedLessonText/FormattedLessonText';
+import type { SelfCheckQuestion } from '@/mockData/types/lessonContent';
 interface LessonRecapProps {
   title: string;
   questions: SelfCheckQuestion[];

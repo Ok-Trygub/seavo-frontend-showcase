@@ -1,7 +1,8 @@
-import type { BlockProgressMode } from '@/features/learning/CourseBlockSelector/CourseBlockSelector.types';
 import type { FC } from 'react';
-import type { CourseBlock } from '@/mockData/types/course';
+
 import CourseBlockCard from '@/features/learning/CourseBlockSelector/CourseBlockCard/CourseBlockCard';
+import type { BlockProgressMode } from '@/features/learning/CourseBlockSelector/CourseBlockSelector.types';
+import type { CourseBlock } from '@/mockData/types/course';
 interface CourseBlockSelectorProps {
   blocks: CourseBlock[];
   selectedBlockId: string;

@@ -1,5 +1,5 @@
-import type { LocalizedText } from '@/mockData/types/course';
 import { localized } from '@/mockData/courseDetail';
+import type { LocalizedText } from '@/mockData/types/course';
 export interface ReferenceEntry {
   symbol: string;
   name: LocalizedText;

@@ -1,4 +1,5 @@
-import type { FC, ComponentPropsWithoutRef } from 'react';
+import type { ComponentPropsWithoutRef, FC } from 'react';
+
 import { badgeSurfaces } from '@/components/IconBadge/IconBadge.styles';
 interface IconBadgeProps extends ComponentPropsWithoutRef<'span'> {
   variant?: keyof typeof badgeSurfaces;

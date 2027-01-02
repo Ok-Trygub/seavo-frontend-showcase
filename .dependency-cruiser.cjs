@@ -1,6 +1,32 @@
 module.exports = {
   forbidden: [
     {
+      name: 'hooks-independent-of-components',
+      severity: 'error',
+      from: { path: '(^src/|/)hooks/' },
+      to: { path: '(^src/|/)_?components/[^/]+/[^/]+[.]tsx$' },
+    },
+    {
+      name: 'pure-helpers',
+      severity: 'error',
+      from: { path: '(^src/|/)helpers/' },
+      to: {
+        path: '((^src/|/)(_?components|hooks|providers|store|mockData)/|^node_modules/(react|react-dom|next)/)',
+      },
+    },
+    {
+      name: 'shared-ui-independent-of-data',
+      severity: 'error',
+      from: { path: '^src/components/' },
+      to: { path: '^src/(mockData|features)/' },
+    },
+    {
+      name: 'no-route-entry-imports',
+      severity: 'error',
+      from: { path: '^src/' },
+      to: { path: '/(page|layout|route)[.](ts|tsx)$' },
+    },
+    {
       name: 'no-private-workspace-imports',
       severity: 'error',
       from: { path: '^src/' },
@@ -37,7 +63,7 @@ module.exports = {
       name: 'shared-independent-of-routes',
       severity: 'error',
       from: {
-        path: '^src/(components|providers|hooks|features|mockData|locales)/',
+        path: '^src/(components|providers|hooks|helpers|features|mockData|locales)/',
       },
       to: {
         path: '^src/app/',
@@ -50,7 +76,7 @@ module.exports = {
         path: '^src/(mockData|locales)/',
       },
       to: {
-        path: '^src/(components|providers|hooks|features)/',
+        path: '^src/(components|providers|hooks|helpers|features)/',
       },
     },
   ],

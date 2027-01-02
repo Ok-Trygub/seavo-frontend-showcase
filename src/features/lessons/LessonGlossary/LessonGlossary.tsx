@@ -1,4 +1,5 @@
 import { type FC } from 'react';
+
 import type { GlossaryRow } from '@/mockData/types/lessonContent';
 interface LessonGlossaryProps {
   rows: GlossaryRow[];

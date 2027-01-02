@@ -27,6 +27,7 @@
     "@next/eslint-plugin-next": "16.5.3",
     "typescript-eslint": "8.77.0",
     "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-simple-import-sort": "14.0.0",
     "oxlint": "1.100.0",
     "eslint-config-prettier": "10.2.0",
     "prettier": "3.10.3",

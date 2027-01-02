@@ -1,8 +1,9 @@
 'use client';
-import { type FC } from 'react';
 import Link from 'next/link';
-import { useLocale } from '@/providers/locale-provider';
+import { type FC } from 'react';
+
 import type { Course } from '@/mockData/types/course';
+import { useLocale } from '@/providers/locale-provider';
 interface CoursesMenuProps {
   courses: Course[];
   onNavigate: () => void;

@@ -1,16 +1,17 @@
-import { platformFeatures } from '@/mockData/platformFeatures';
-import { useState, type FC } from 'react';
-import type { Locale } from '@/locales/config';
-import { useLocale } from '@/providers/locale-provider';
+import { type FC, useState } from 'react';
+
 import { glassControlClasses } from '@/features/flashcards/FlashcardDeck/FlashcardDeck.styles';
-const answerLanguages: readonly Locale[] = ['en', 'uk'];
+import type { Locale } from '@/locales/config';
+import { platformFeatures } from '@/mockData/platformFeatures';
+import { useLocale } from '@/providers/locale-provider';
 interface FlashcardAnswerProps {
   isVisible: boolean;
   answer: Record<Locale, string>;
 }
+const answerLanguages: readonly Locale[] = ['en', 'uk'];
 const FlashcardAnswer: FC<FlashcardAnswerProps> = ({ answer, isVisible }) => {
-  const { translate } = useLocale();
   const [answerLanguage, setAnswerLanguage] = useState<Locale>('en');
+  const { translate } = useLocale();
   return (
     <div
       id="flashcards-answer"

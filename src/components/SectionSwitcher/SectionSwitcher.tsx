@@ -1,4 +1,5 @@
 import type { IconType } from 'react-icons';
+
 import type { TranslationKey } from '@/locales/index';
 import { useLocale } from '@/providers/locale-provider';
 interface SectionOption {
@@ -12,7 +13,7 @@ interface SectionSwitcherProps<T extends SectionOption> {
   onSelect: (option: T) => void;
   iconClassName?: string;
 }
-export default function SectionSwitcher<T extends SectionOption>({
+function SectionSwitcher<T extends SectionOption>({
   label,
   options,
   selected,
@@ -38,3 +39,4 @@ export default function SectionSwitcher<T extends SectionOption>({
     </div>
   );
 }
+export default SectionSwitcher;

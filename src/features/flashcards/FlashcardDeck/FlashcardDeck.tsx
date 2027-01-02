@@ -1,24 +1,25 @@
 'use client';
-import type { LearningTopicFilter } from '@/mockData/learningTopics';
 import { type FC, useState } from 'react';
 import { LuChevronLeft, LuChevronRight } from 'react-icons/lu';
+
 import PrimaryButton from '@/components/PrimaryButton/PrimaryButton';
 import SecondaryButton from '@/components/SecondaryButton/SecondaryButton';
-import { flashcards } from '@/mockData/flashcards';
-import { useLocale } from '@/providers/locale-provider';
-import TopicFilters from '@/features/learning/TopicFilters/TopicFilters';
-import { glassControlClasses } from '@/features/flashcards/FlashcardDeck/FlashcardDeck.styles';
 import FlashcardAnswer from '@/features/flashcards/FlashcardDeck/FlashcardAnswer/FlashcardAnswer';
+import { glassControlClasses } from '@/features/flashcards/FlashcardDeck/FlashcardDeck.styles';
+import TopicFilters from '@/features/learning/TopicFilters/TopicFilters';
+import { flashcards } from '@/mockData/flashcards';
+import type { LearningTopicFilter } from '@/mockData/learningTopics';
+import { useLocale } from '@/providers/locale-provider';
 const FlashcardDeck: FC = () => {
-  const { translate } = useLocale();
   const [selectedTopic, setSelectedTopic] = useState<LearningTopicFilter>('all');
   const [questionIndex, setQuestionIndex] = useState(0);
   const [isAnswerVisible, setAnswerVisible] = useState(false);
+  const { translate } = useLocale();
   const questions = flashcards.filter(
     ({ topic }) => selectedTopic === 'all' || topic === selectedTopic,
   );
   const currentQuestion = questions[questionIndex];
-  function selectQuestion(index: number) {
+  function handleQuestionSelect(index: number) {
     setQuestionIndex(index);
     setAnswerVisible(false);
   }
@@ -30,7 +31,7 @@ const FlashcardDeck: FC = () => {
         onSelect={(topic) => {
           if (topic === selectedTopic) return;
           setSelectedTopic(topic);
-          selectQuestion(0);
+          handleQuestionSelect(0);
         }}
       />
       {currentQuestion && (
@@ -68,7 +69,7 @@ const FlashcardDeck: FC = () => {
                 className={`${glassControlClasses} flashcards-question-control size-9 p-0!`}
                 aria-label={translate('flashcards.previous')}
                 onClick={() =>
-                  selectQuestion((questionIndex + questions.length - 1) % questions.length)
+                  handleQuestionSelect((questionIndex + questions.length - 1) % questions.length)
                 }
               >
                 <LuChevronLeft className="size-4" aria-hidden />
@@ -78,7 +79,7 @@ const FlashcardDeck: FC = () => {
                 variant="glass"
                 className={`${glassControlClasses} flashcards-question-control size-9 p-0!`}
                 aria-label={translate('flashcards.next')}
-                onClick={() => selectQuestion((questionIndex + 1) % questions.length)}
+                onClick={() => handleQuestionSelect((questionIndex + 1) % questions.length)}
               >
                 <LuChevronRight className="size-4" aria-hidden />
               </SecondaryButton>

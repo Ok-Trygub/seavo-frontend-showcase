@@ -2,7 +2,7 @@
 
 [![Showcase quality](https://github.com/Ok-Trygub/seavo-frontend-showcase/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/Ok-Trygub/seavo-frontend-showcase/actions/workflows/quality.yml)
 
-SEAVO helps seafarers learn how ships work, test their knowledge and track their progress through a maritime course.
+This public showcase presents the frontend of SEAVO, a commercial learning platform for seafarers, using sample data.
 
 [![SEAVO dashboard showing course progress, exam eligibility and lessons to review](docs/assets/dashboard.png)](https://seavo-frontend-showcase.vercel.app/en/main)
 
@@ -47,6 +47,22 @@ SEAVO helps seafarers learn how ships work, test their knowledge and track their
 | Browser testing (LMS and Showcase) | Playwright                                |
 
 ---
+
+<!-- engineering-docs:start -->
+### Engineering documentation
+
+[Coding conventions](docs/coding-conventions.md)
+
+| Architecture decision | Focus |
+| --- | --- |
+| [01 · Application architecture](docs/adr/0001-application-architecture.md) | Feature boundaries and rendering |
+| [02 · State management](docs/adr/0002-state-management.md) | State ownership and lifetime |
+| [03 · Design system](docs/adr/0003-design-system.md) | Typed UI primitives |
+| [04 · Theme isolation](docs/adr/0004-theme-isolation.md) | Palettes and semantic tokens |
+| [05 · CI/CD strategy](docs/adr/0005-ci-cd-strategy.md) | Build and deployment checks |
+
+---
+<!-- engineering-docs:end -->
 
 ### How updates reach this repository
 

@@ -1,21 +1,33 @@
-import IconBadge from '@/components/IconBadge/IconBadge';
 import Link from 'next/link';
+import type { FC, ReactNode } from 'react';
+import type { IconType } from 'react-icons';
 import { LuChevronRight, LuTrendingUp } from 'react-icons/lu';
 import { PiBookOpenDuotone } from 'react-icons/pi';
+
+import IconBadge from '@/components/IconBadge/IconBadge';
 import { getAdditionalProgressItems } from '@/features/studentDashboard/LearningProgressCard/progressItems';
-import type { FC } from 'react';
-import { translate } from '@/locales/translate';
 import type { Locale } from '@/locales/config';
+import type { TranslationKey } from '@/locales/index';
+import { translate } from '@/locales/translate';
 import type { CourseWithExamAccess } from '@/mockData/types/course';
 interface LearningProgressCardProps {
   course: Pick<CourseWithExamAccess, 'id' | 'blocks'>;
   locale: Locale;
 }
+interface ProgressItem {
+  label: TranslationKey;
+  icon: IconType;
+  color: string;
+  tone: 'blue' | 'amber' | 'green';
+  count: ReactNode;
+  total: number | null;
+  path: string | null;
+}
 const LearningProgressCard: FC<LearningProgressCardProps> = ({ course, locale }) => {
   const { blocks, id: courseId } = course;
   const lessonsDone = blocks.reduce((sum, block) => sum + block.lessonsDone, 0);
   const totalLessons = blocks.reduce((sum, block) => sum + block.lessonsTotal, 0);
-  const progressItems = [
+  const progressItems: ProgressItem[] = [
     {
       label: 'archive.lessons',
       icon: PiBookOpenDuotone,
@@ -26,7 +38,7 @@ const LearningProgressCard: FC<LearningProgressCardProps> = ({ course, locale })
       path: `courses/${courseId}`,
     },
     ...getAdditionalProgressItems(blocks, totalLessons),
-  ] as const;
+  ];
   return (
     <section className="glass-panel-soft flex min-w-0 flex-col gap-5 rounded-2xl p-5">
       <h2 className="flex items-center gap-2 text-[11px] font-bold tracking-[0.08em] text-accent uppercase">

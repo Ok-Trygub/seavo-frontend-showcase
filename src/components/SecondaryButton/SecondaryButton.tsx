@@ -1,12 +1,13 @@
-import { type FC, type ButtonHTMLAttributes } from 'react';
+import { type ButtonHTMLAttributes, type FC } from 'react';
+
 import {
   buttonBaseClasses,
-  buttonSizeClasses,
   type ButtonSize,
+  buttonSizeClasses,
 } from '@/components/PrimaryButton/PrimaryButton.styles';
 import {
-  secondaryButtonVariantClasses,
   type SecondaryButtonVariant,
+  secondaryButtonVariantClasses,
 } from '@/components/SecondaryButton/SecondaryButton.styles';
 interface SecondaryButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: SecondaryButtonVariant;

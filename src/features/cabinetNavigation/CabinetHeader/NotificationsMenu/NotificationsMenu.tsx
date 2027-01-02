@@ -1,8 +1,9 @@
 'use client';
 import { type FC, useState } from 'react';
 import { LuChevronDown, LuX } from 'react-icons/lu';
-import { useLocale } from '@/providers/locale-provider';
+
 import type { AppNotification } from '@/mockData/types/notification';
+import { useLocale } from '@/providers/locale-provider';
 interface NotificationsMenuProps {
   notifications: AppNotification[];
   unreadNotificationCount: number;
@@ -15,9 +16,9 @@ const NotificationsMenu: FC<NotificationsMenuProps> = ({
   onRead,
   onClose,
 }) => {
-  const { translate, localize } = useLocale();
   const [expandedNotificationId, setExpandedNotificationId] = useState<string | null>(null);
-  const toggleNotificationDetails = (notification: AppNotification) => {
+  const { translate, localize } = useLocale();
+  const handleNotificationToggle = (notification: AppNotification) => {
     setExpandedNotificationId(expandedNotificationId === notification.id ? null : notification.id);
     onRead(notification.id);
   };
@@ -59,7 +60,7 @@ const NotificationsMenu: FC<NotificationsMenuProps> = ({
                 className={`rounded-2xl border glass-edge-soft bg-hover p-3.5 ${notification.isRead ? 'glass-volume' : 'glass-volume-dawn'}`}
               >
                 <div
-                  onClick={() => toggleNotificationDetails(notification)}
+                  onClick={() => handleNotificationToggle(notification)}
                   className="flex cursor-pointer items-start gap-3"
                 >
                   <span

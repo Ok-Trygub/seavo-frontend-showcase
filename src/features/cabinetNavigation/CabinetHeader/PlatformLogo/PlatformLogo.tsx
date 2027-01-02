@@ -1,8 +1,9 @@
 'use client';
 import { type FC } from 'react';
 import { LuAnchor } from 'react-icons/lu';
-import { useLocale } from '@/providers/locale-provider';
+
 import IconBadge from '@/components/IconBadge/IconBadge';
+import { useLocale } from '@/providers/locale-provider';
 const PlatformLogo: FC = () => {
   const { translate } = useLocale();
   return (

@@ -1,18 +1,19 @@
 'use client';
 import { type FC, useState } from 'react';
 import { LuBell, LuMenu, LuX } from 'react-icons/lu';
-import { useLocale } from '@/providers/locale-provider';
-import { myCourses, student } from '@/mockData/dashboard';
-import { notifications } from '@/mockData/notifications';
-import CabinetSidebar from '@/features/cabinetNavigation/CabinetSidebar/CabinetSidebar';
-import PlatformLogo from '@/features/cabinetNavigation/CabinetHeader/PlatformLogo/PlatformLogo';
+
 import NotificationsMenu from '@/features/cabinetNavigation/CabinetHeader/NotificationsMenu/NotificationsMenu';
+import PlatformLogo from '@/features/cabinetNavigation/CabinetHeader/PlatformLogo/PlatformLogo';
 import ThemeToggle from '@/features/cabinetNavigation/CabinetHeader/ThemeToggle/ThemeToggle';
 import UserMenu from '@/features/cabinetNavigation/CabinetHeader/UserMenu/UserMenu';
+import CabinetSidebar from '@/features/cabinetNavigation/CabinetSidebar/CabinetSidebar';
+import { myCourses, student } from '@/mockData/dashboard';
+import { notifications } from '@/mockData/notifications';
+import { useLocale } from '@/providers/locale-provider';
 const CabinetHeader: FC = () => {
-  const { translate } = useLocale();
   const [notificationList, setNotificationList] = useState(notifications);
   const [isNotificationsMenuOpen, setIsNotificationsMenuOpen] = useState(false);
+  const { translate } = useLocale();
   const unreadNotificationCount = notificationList.filter(
     (notification) => !notification.isRead,
   ).length;

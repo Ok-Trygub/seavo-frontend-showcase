@@ -1,9 +1,10 @@
-import IconBadge from '@/components/IconBadge/IconBadge';
 import type { FC } from 'react';
 import type { IconType } from 'react-icons';
+import { LuCircleCheck } from 'react-icons/lu';
+
+import IconBadge from '@/components/IconBadge/IconBadge';
 import type { ReferenceEntry } from '@/mockData/maritimeReference';
 import { useLocale } from '@/providers/locale-provider';
-import { LuCircleCheck } from 'react-icons/lu';
 interface ReferenceQuickAccessProps {
   entries: ReferenceEntry[];
   selectedSymbol: string;

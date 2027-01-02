@@ -1,25 +1,26 @@
 'use client';
-import { type FC, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { type FC, useState } from 'react';
 import { useForm, type UseFormRegister } from 'react-hook-form';
+import { LuEye, LuEyeOff, LuLockKeyhole, LuMail } from 'react-icons/lu';
+
 import PrimaryButton from '@/components/PrimaryButton/PrimaryButton';
-import { LuMail, LuLockKeyhole, LuEye, LuEyeOff } from 'react-icons/lu';
 import {
+  authButtonClasses,
   authInputClasses,
   authInputIconClasses,
-  authButtonClasses,
 } from '@/features/authentication/auth.styles';
-import TwoFactorAuthenticationModal from '@/features/authentication/TwoFactorAuthenticationModal/TwoFactorAuthenticationModal';
 import ForgotPasswordModal from '@/features/authentication/ForgotPasswordModal/ForgotPasswordModal';
+import TwoFactorAuthenticationModal from '@/features/authentication/TwoFactorAuthenticationModal/TwoFactorAuthenticationModal';
 type LoginFormValues = {
   email: string;
   password: string;
 };
-const emailAddressPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const validationErrorClasses = 'mt-1 text-xs text-error';
 type LoginFormProps = {
   guestAccount?: Readonly<LoginFormValues> | null;
 };
+const emailAddressPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const validationErrorClasses = 'mt-1 text-xs text-error';
 function getLoginFields(
   guestAccount: LoginFormProps['guestAccount'],
   register: UseFormRegister<LoginFormValues>,
@@ -51,8 +52,10 @@ function getLoginFields(
   };
 }
 const LoginForm: FC<LoginFormProps> = ({ guestAccount }) => {
-  const router = useRouter();
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+  const [isTwoFactorModalOpen, setIsTwoFactorModalOpen] = useState(false);
+  const [isForgotPasswordModalOpen, setIsForgotPasswordModalOpen] = useState(false);
+  const router = useRouter();
   const {
     register,
     formState: { errors },
@@ -63,8 +66,6 @@ const LoginForm: FC<LoginFormProps> = ({ guestAccount }) => {
     defaultValues: guestAccount ?? { email: '', password: '' },
   });
   const fields = getLoginFields(guestAccount, register);
-  const [isTwoFactorModalOpen, setIsTwoFactorModalOpen] = useState(false);
-  const [isForgotPasswordModalOpen, setIsForgotPasswordModalOpen] = useState(false);
   return (
     <form
       autoComplete={guestAccount ? 'off' : undefined}

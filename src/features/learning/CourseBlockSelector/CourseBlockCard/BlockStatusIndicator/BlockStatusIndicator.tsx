@@ -1,5 +1,6 @@
 import type { FC } from 'react';
 import { LuCircleCheck } from 'react-icons/lu';
+
 import Tooltip from '@/components/Tooltip/Tooltip';
 import { useLocale } from '@/providers/locale-provider';
 const BlockStatusIndicator: FC = () => {

@@ -1,6 +1,7 @@
 'use client';
 import { type FC } from 'react';
 import { LuKeyRound, LuMail } from 'react-icons/lu';
+
 import ModalDialog from '@/components/ModalDialog/ModalDialog';
 import PrimaryButton from '@/components/PrimaryButton/PrimaryButton';
 import {

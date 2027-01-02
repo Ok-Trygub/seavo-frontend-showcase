@@ -1,10 +1,11 @@
 'use client';
 import { type FC, useState } from 'react';
+
 import Checkbox from '@/components/Checkbox/Checkbox';
 import PrimaryButton from '@/components/PrimaryButton/PrimaryButton';
-import { useLocale } from '@/providers/locale-provider';
-import { useTheme, type Theme } from '@/providers/theme-provider';
 import type { Locale } from '@/locales/config';
+import { useLocale } from '@/providers/locale-provider';
+import { type Theme, useTheme } from '@/providers/theme-provider';
 const SettingsForm: FC = () => {
   const { locale, translate } = useLocale();
   const { theme } = useTheme();

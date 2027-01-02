@@ -1,10 +1,11 @@
 'use client';
-import ButtonLink from '@/components/ButtonLink/ButtonLink';
 import { type FC } from 'react';
-import type { LessonContent } from '@/mockData/types/lessonContent';
+
+import ButtonLink from '@/components/ButtonLink/ButtonLink';
 import { buttonSizeClasses } from '@/components/PrimaryButton/PrimaryButton.styles';
-import { useLocale } from '@/providers/locale-provider';
 import LessonArticleBlock from '@/features/lessons/LessonArticleBlock/LessonArticleBlock';
+import type { LessonContent } from '@/mockData/types/lessonContent';
+import { useLocale } from '@/providers/locale-provider';
 interface LessonArticleProps {
   lessonContent: LessonContent;
   testHref: string | null;

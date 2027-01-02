@@ -1,18 +1,19 @@
-import {
-  PiBoatDuotone,
-  PiCraneTowerDuotone,
-  PiDropHalfDuotone,
-  PiToolboxDuotone,
-  PiLifebuoyDuotone,
-  PiCompassRoseDuotone,
-  PiClipboardTextDuotone,
-  PiBookOpenDuotone,
-} from 'react-icons/pi';
 import type { ComponentProps } from 'react';
 import type { IconType } from 'react-icons';
+import {
+  PiBoatDuotone,
+  PiBookOpenDuotone,
+  PiClipboardTextDuotone,
+  PiCompassRoseDuotone,
+  PiCraneTowerDuotone,
+  PiDropHalfDuotone,
+  PiLifebuoyDuotone,
+  PiToolboxDuotone,
+} from 'react-icons/pi';
+
 import type IconBadge from '@/components/IconBadge/IconBadge';
-import type { CourseBlockIcon } from '@/mockData/types/course';
 import CargoHoldIcon from '@/features/learning/CourseBlockSelector/CourseBlockCard/CargoHoldIcon/CargoHoldIcon';
+import type { CourseBlockIcon } from '@/mockData/types/course';
 type CourseBlockIconConfig = {
   icon: IconType;
   size?: number;

@@ -1,8 +1,9 @@
 'use client';
 import { type FC, type ReactNode } from 'react';
+import { FaChevronLeft } from 'react-icons/fa';
+
 import ButtonLink from '@/components/ButtonLink/ButtonLink';
 import { useLocale } from '@/providers/locale-provider';
-import { FaChevronLeft } from 'react-icons/fa';
 interface LessonLayoutProps {
   courseId: string;
   blockId: string;

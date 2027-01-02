@@ -1,12 +1,13 @@
 import { type FC } from 'react';
-import type { LessonContentBlock } from '@/mockData/types/lessonContent';
-import LessonHighlight from '@/features/lessons/LessonHighlight/LessonHighlight';
-import LessonDiagram from '@/features/lessons/LessonDiagram/LessonDiagram';
+
+import FormattedLessonText from '@/features/lessons/FormattedLessonText/FormattedLessonText';
 import LessonBulletList from '@/features/lessons/LessonBulletList/LessonBulletList';
 import LessonConceptCards from '@/features/lessons/LessonConceptCards/LessonConceptCards';
+import LessonDiagram from '@/features/lessons/LessonDiagram/LessonDiagram';
 import LessonGlossary from '@/features/lessons/LessonGlossary/LessonGlossary';
+import LessonHighlight from '@/features/lessons/LessonHighlight/LessonHighlight';
 import LessonRecap from '@/features/lessons/LessonRecap/LessonRecap';
-import FormattedLessonText from '@/features/lessons/FormattedLessonText/FormattedLessonText';
+import type { LessonContentBlock } from '@/mockData/types/lessonContent';
 interface LessonArticleBlockProps {
   block: LessonContentBlock;
 }

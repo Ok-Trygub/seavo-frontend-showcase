@@ -1,29 +1,34 @@
 'use client';
-import { platformFeatures } from '@/mockData/platformFeatures';
-import { type FC, useState } from 'react';
-import NavigationLink, {
-  type NavigationItem,
-} from '@/features/cabinetNavigation/CabinetSidebar/NavigationLink/NavigationLink';
 import { usePathname } from 'next/navigation';
+import { type FC, useState } from 'react';
 import {
   LuBookOpenText,
-  LuMessagesSquare,
-  LuShipWheel,
-  LuStar,
   LuClipboardCheck,
   LuGraduationCap,
   LuHouse,
+  LuMessagesSquare,
+  LuShipWheel,
+  LuStar,
   LuVideo,
 } from 'react-icons/lu';
-import { useLocale } from '@/providers/locale-provider';
-import { useCloseOnOutsideClickOrEscape } from '@/hooks/useCloseOnOutsideClickOrEscape/useCloseOnOutsideClickOrEscape';
-import type { Course } from '@/mockData/types/course';
-import CoursesMenu from '@/features/cabinetNavigation/CabinetSidebar/CoursesMenu/CoursesMenu';
+
 import {
   getNavigationItemClasses,
   sidebarClasses,
   sidebarPanelClasses,
 } from '@/features/cabinetNavigation/CabinetSidebar/CabinetSidebar.styles';
+import CoursesMenu from '@/features/cabinetNavigation/CabinetSidebar/CoursesMenu/CoursesMenu';
+import NavigationLink, {
+  type NavigationItem,
+} from '@/features/cabinetNavigation/CabinetSidebar/NavigationLink/NavigationLink';
+import { useCloseOnOutsideClickOrEscape } from '@/hooks/useCloseOnOutsideClickOrEscape/useCloseOnOutsideClickOrEscape';
+import { platformFeatures } from '@/mockData/platformFeatures';
+import type { Course } from '@/mockData/types/course';
+import { useLocale } from '@/providers/locale-provider';
+interface CabinetSidebarProps {
+  courses: Course[];
+  isMobile?: boolean;
+}
 const homeItem: NavigationItem = { path: 'main', icon: LuHouse, label: 'sidebar.home' };
 const navigationItems: NavigationItem[] = [
   { path: 'reference', icon: LuBookOpenText, label: 'sidebar.reference' },
@@ -51,14 +56,10 @@ const navigationItems: NavigationItem[] = [
   { path: platformFeatures.flashcardsPath, icon: LuMessagesSquare, label: 'sidebar.flashcards' },
   { path: 'archive', icon: LuStar, label: 'sidebar.archive' },
 ];
-interface CabinetSidebarProps {
-  courses: Course[];
-  isMobile?: boolean;
-}
 const CabinetSidebar: FC<CabinetSidebarProps> = ({ courses, isMobile = false }) => {
+  const [isCoursesMenuOpen, setIsCoursesMenuOpen] = useState(false);
   const { translate } = useLocale();
   const pathname = usePathname();
-  const [isCoursesMenuOpen, setIsCoursesMenuOpen] = useState(false);
   const isCoursesActive = pathname.includes('/courses');
   const closeCoursesMenu = () => setIsCoursesMenuOpen(false);
   const sidebarRef = useCloseOnOutsideClickOrEscape<HTMLElement>(

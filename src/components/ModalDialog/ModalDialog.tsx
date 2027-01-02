@@ -1,9 +1,10 @@
 'use client';
-import IconBadge from '@/components/IconBadge/IconBadge';
 import { type FC, type ReactNode, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import type { IconType } from 'react-icons';
 import { LuX } from 'react-icons/lu';
+
+import IconBadge from '@/components/IconBadge/IconBadge';
 interface ModalDialogProps {
   title: string;
   icon: IconType;

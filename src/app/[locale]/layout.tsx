@@ -1,16 +1,15 @@
-import { use, type ReactNode } from 'react';
 import { notFound } from 'next/navigation';
-import { locales, type Locale } from '@/locales/config';
+import { type ReactNode, use } from 'react';
+
+import { type Locale, locales } from '@/locales/config';
 import { LocaleProvider } from '@/providers/locale-provider';
-export default function LocaleLayout({
-  children,
-  params,
-}: {
+interface LocaleLayoutProps {
   children: ReactNode;
   params: Promise<{
     locale: string;
   }>;
-}) {
+}
+function LocaleLayout({ children, params }: LocaleLayoutProps) {
   const { locale } = use(params);
   const isLocale = (value: string): value is Locale => locales.includes(value as Locale);
   if (!isLocale(locale)) {
@@ -18,3 +17,4 @@ export default function LocaleLayout({
   }
   return <LocaleProvider locale={locale}>{children}</LocaleProvider>;
 }
+export default LocaleLayout;

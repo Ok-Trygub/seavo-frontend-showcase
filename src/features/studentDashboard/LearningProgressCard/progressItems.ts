@@ -1,6 +1,7 @@
-import { PiCardsDuotone, PiBookBookmarkDuotone } from 'react-icons/pi';
+import { PiBookBookmarkDuotone, PiCardsDuotone } from 'react-icons/pi';
+
 import { flashcards } from '@/mockData/flashcards';
-import { maritimeTerms, maritimeFormulas } from '@/mockData/maritimeReference';
+import { maritimeFormulas, maritimeTerms } from '@/mockData/maritimeReference';
 import { platformFeatures } from '@/mockData/platformFeatures';
 import type { CourseBlock } from '@/mockData/types/course';
 export function getAdditionalProgressItems(_blocks: CourseBlock[], _totalLessons: number) {

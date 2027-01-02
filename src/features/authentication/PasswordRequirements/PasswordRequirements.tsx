@@ -1,5 +1,6 @@
 import { type FC } from 'react';
 import { LuCheck } from 'react-icons/lu';
+
 import { passwordRequirements } from '@/features/authentication/helpers/passwordRequirements';
 interface PasswordRequirementsProps {
   password: string;

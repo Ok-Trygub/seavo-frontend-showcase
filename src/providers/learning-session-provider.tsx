@@ -1,9 +1,10 @@
 'use client';
-import { createContext, useContext, useState, type FC, type ReactNode } from 'react';
+import { createContext, type FC, type ReactNode, useContext, useState } from 'react';
+
 import {
   initialArchiveKeys,
-  initialStudyPlan,
   initialCompletedScenarioIds,
+  initialStudyPlan,
 } from '@/mockData/learningSession';
 function useLearningSessionState() {
   const [plan, setPlan] = useState(initialStudyPlan);
@@ -31,12 +32,12 @@ function useLearningSessionState() {
     completeScenario,
   };
 }
-const LearningSessionContext = createContext<ReturnType<typeof useLearningSessionState> | null>(
-  null,
-);
 interface LearningSessionProviderProps {
   children: ReactNode;
 }
+const LearningSessionContext = createContext<ReturnType<typeof useLearningSessionState> | null>(
+  null,
+);
 const LearningSessionProvider: FC<LearningSessionProviderProps> = ({ children }) => {
   const session = useLearningSessionState();
   return (
